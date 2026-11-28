@@ -1,0 +1,577 @@
+/* =====================================================
+   AITU JOURNEY — SETTINGS
+   ===================================================== */
+
+.settings-page {
+    box-sizing: border-box;
+}
+
+
+/* HERO */
+
+.settings-hero {
+    margin: 18px 0 22px;
+    padding: 28px 30px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 24px;
+}
+
+.settings-eyebrow,
+.settings-kicker {
+    color: var(--primary);
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.settings-hero h2 {
+    margin: 7px 0 8px;
+
+    color: var(--text);
+
+    font-size: 27px;
+    line-height: 1.2;
+}
+
+.settings-hero p {
+    margin: 0;
+
+    max-width: 720px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.settings-status {
+    padding: 9px 13px;
+
+    border-radius: 9px;
+
+    background: #eefaf4;
+    color: var(--green);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.settings-status.error {
+    background: #fff0f0;
+    color: var(--red);
+}
+
+
+/* GRID */
+
+.settings-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+
+/* CARD */
+
+.settings-card {
+    min-width: 0;
+
+    padding: 24px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.settings-card-wide {
+    grid-column: 1 / -1;
+}
+
+
+/* CARD HEADER */
+
+.settings-card-head {
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    margin-bottom: 22px;
+}
+
+.settings-card-head h3 {
+    margin: 5px 0 0;
+
+    color: var(--text);
+
+    font-size: 19px;
+    line-height: 1.25;
+}
+
+.settings-card-icon {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: #f1efff;
+
+    color: var(--primary);
+
+    font-size: 19px;
+}
+
+.danger-icon {
+    background: #fff1f1;
+    color: var(--red);
+}
+
+
+/* FORM */
+
+.settings-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+}
+
+.settings-field {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.settings-field > span {
+    color: var(--text);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.settings-field input,
+.settings-field select {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    height: 44px;
+
+    padding: 0 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: #fff;
+
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color .15s ease,
+        box-shadow .15s ease;
+}
+
+.settings-field input:focus,
+.settings-field select:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(99, 91, 255, .10);
+}
+
+.settings-field small {
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+
+/* BUTTONS */
+
+.settings-primary {
+    margin-top: 20px;
+
+    min-height: 42px;
+
+    padding: 0 17px;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background .15s ease,
+        transform .15s ease;
+}
+
+.settings-primary:hover {
+    background: var(--primary-dark);
+}
+
+.settings-primary:active {
+    transform: translateY(1px);
+}
+
+
+.settings-secondary {
+    min-height: 40px;
+
+    padding: 0 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: #fff;
+
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        border-color .15s ease,
+        background .15s ease;
+}
+
+.settings-secondary:hover {
+    background: #f8f9fc;
+    border-color: #d9dce5;
+}
+
+
+/* DATA */
+
+.data-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.data-stat {
+    min-height: 82px;
+
+    padding: 15px;
+
+    box-sizing: border-box;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: #fafbfc;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.data-stat span {
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+.data-stat strong {
+    color: var(--text);
+
+    font-size: 24px;
+    line-height: 1;
+}
+
+
+/* NOTE */
+
+.settings-note {
+    margin-top: 16px;
+
+    padding: 13px 15px;
+
+    border-radius: 10px;
+
+    background: #f7f8fc;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.settings-note code {
+    color: var(--text);
+}
+
+
+/* ACTIONS */
+
+.settings-actions {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 16px;
+}
+
+.import-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+
+/* MANAGEMENT */
+
+.management-text {
+    margin: -6px 0 18px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.management-list {
+    border-top: 1px solid var(--border);
+}
+
+.management-row {
+    min-height: 62px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.management-row > div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+}
+
+.management-row strong {
+    color: var(--text);
+
+    font-size: 13px;
+}
+
+.management-row span {
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+.settings-danger-small {
+    height: 34px;
+
+    padding: 0 13px;
+
+    border: 1px solid #ffd7d7;
+    border-radius: 8px;
+
+    background: #fff7f7;
+
+    color: var(--red);
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.settings-danger-small:hover {
+    background: #fff0f0;
+}
+
+
+/* RESET */
+
+.reset-all {
+    margin-top: 20px;
+
+    padding: 17px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    border: 1px solid #ffdede;
+    border-radius: 12px;
+
+    background: #fff9f9;
+}
+
+.reset-all > div {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.reset-all strong {
+    color: #b93434;
+
+    font-size: 13px;
+}
+
+.reset-all span {
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.settings-danger {
+    min-height: 40px;
+
+    padding: 0 15px;
+
+    border: 0;
+    border-radius: 9px;
+
+    background: var(--red);
+
+    color: #fff;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.settings-danger:hover {
+    opacity: .9;
+}
+
+
+/* FOOTER */
+
+.settings-footer {
+    margin-top: 22px;
+    padding: 0 3px 10px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: var(--muted);
+
+    font-size: 10px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-card-wide {
+        grid-column: auto;
+    }
+
+    .data-stats {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .settings-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .settings-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .data-stats {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .settings-actions {
+        flex-direction: column;
+    }
+
+    .settings-secondary {
+        width: 100%;
+    }
+
+    .reset-all {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .settings-danger {
+        width: 100%;
+    }
+
+    .settings-footer {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+}

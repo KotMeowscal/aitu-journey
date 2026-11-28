@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Практика — AITU Journey</title>
+
+    <!-- Твой общий стиль -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Стиль этой страницы -->
+    <link rel="stylesheet" href="tests.css">
+</head>
+
+<body>
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">A</div>
+
+        <div class="logo-text">
+            <strong>AITU</strong>
+            <span>Journey</span>
+        </div>
+    </div>
+
+    <nav class="navigation">
+
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Главная</span>
+        </a>
+
+        <a href="preparation.html" class="nav-item">
+            <span class="nav-icon">◫</span>
+            <span>Подготовка</span>
+        </a>
+
+        <a href="subjects.html" class="nav-item">
+            <span class="nav-icon">✓</span>
+            <span>Предметы</span>
+        </a>
+        
+        <a href="notes.html" class="nav-item">
+            <span class="nav-icon">▤</span>
+            <span>Конспекты</span>
+        </a>
+
+        <a href="tests.html" class="nav-item active">
+            <span class="nav-icon">▣</span>
+            <span>Практика</span>
+        </a>
+
+        <a href="aet.html" class="nav-item">
+            <span class="nav-icon">↗</span>
+            <span>AET</span>
+        </a>
+
+        <a href="schedule.html" class="nav-item">
+            <span class="nav-icon">▤</span>
+            <span>Расписание</span>
+        </a>
+
+        <a href="analytics.html" class="nav-item">
+            <span class="nav-icon">↗</span>
+            <span>Аналитика</span>
+        </a>
+
+        <a href="goals.html" class="nav-item">
+            <span class="nav-icon">◎</span>
+            <span>Цели</span>
+        </a>
+
+        <a href="achievements.html" class="nav-item">
+            <span class="nav-icon">★</span>
+            <span>Достижения</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="settings.html" class="nav-item">
+            <span class="nav-icon">⚙</span>
+            <span>Настройки</span>
+        </a>
+
+        <div class="sidebar-version">
+            AITU Journey v1.0
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="main practice-page">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div>
+
+            <div class="page-label">
+                ПРАКТИКА И ПРОВЕРКА
+            </div>
+
+            <h1>
+                Проверяй себя
+            </h1>
+
+        </div>
+
+
+        <div class="topbar-right">
+
+            <div class="date-box">
+
+                <span class="date-icon">
+                    ◷
+                </span>
+
+                <span id="currentDate">
+                    —
+                </span>
+
+            </div>
+
+
+            <div class="profile">
+
+                <div class="avatar">
+                    Н
+                </div>
+
+                <div class="profile-info">
+
+                    <strong>
+                        Никита
+                    </strong>
+
+                    <span>
+                        Уровень 1
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section class="practice-hero">
+
+        <div>
+
+            <div class="hero-label">
+                🎯 КОНТРОЛЬ ПРОГРЕССА
+            </div>
+
+            <h2>
+                Практика превращает знания<br>
+                в результат.
+            </h2>
+
+            <p>
+                Пробники, тренировки и разбор ошибок
+                сохраняются в общей истории подготовки.
+            </p>
+
+        </div>
+
+
+        <button
+            class="primary-button"
+            id="addTestButton"
+        >
+            <span>+</span>
+            Добавить результат
+        </button>
+
+    </section>
+
+
+    <!-- =========================
+         STATS
+    ========================= -->
+
+    <section class="stats-grid practice-stats">
+
+        <div class="stat-card">
+
+            <div class="stat-icon purple">
+                ▣
+            </div>
+
+            <div class="stat-content">
+
+                <span>
+                    Пробников
+                </span>
+
+                <strong id="testsCount">
+                    0
+                </strong>
+
+                <small>
+                    сохранено
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+                🎯
+            </div>
+
+            <div class="stat-content">
+
+                <span>
+                    Лучший ЕНТ
+                </span>
+
+                <strong id="bestScore">
+                    —
+                </strong>
+
+                <small>
+                    из 140
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon green">
+                ✓
+            </div>
+
+            <div class="stat-content">
+
+                <span>
+                    Последний ЕНТ
+                </span>
+
+                <strong id="lastScore">
+                    —
+                </strong>
+
+                <small id="lastScoreDate">
+                    нет данных
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon orange">
+                ↗
+            </div>
+
+            <div class="stat-content">
+
+                <span>
+                    До цели
+                </span>
+
+                <strong id="toGoal">
+                    —
+                </strong>
+
+                <small>
+                    цель 105+
+                </small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         TABS
+    ========================= -->
+
+    <div class="practice-tabs">
+
+        <button
+            class="practice-tab active"
+            data-tab="tests"
+        >
+            Пробники
+        </button>
+
+        <button
+            class="practice-tab"
+            data-tab="training"
+        >
+            Тренировки
+        </button>
+
+        <button
+            class="practice-tab"
+            data-tab="errors"
+        >
+            Ошибки
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         TAB: TESTS
+    ========================= -->
+
+    <section
+        class="practice-tab-content active"
+        id="tab-tests"
+    >
+
+        <div class="practice-grid">
+
+
+            <!-- HISTORY -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="section-label">
+                            ИСТОРИЯ
+                        </div>
+
+                        <h2>
+                            Результаты пробников
+                        </h2>
+
+                    </div>
+
+
+                    <select
+                        id="testFilter"
+                        class="practice-select"
+                    >
+
+                        <option value="all">
+                            Все
+                        </option>
+
+                        <option value="ent">
+                            ЕНТ
+                        </option>
+
+                        <option value="aet">
+                            AET
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div
+                    id="testsList"
+                    class="tests-list"
+                ></div>
+
+            </section>
+
+
+            <!-- LATEST RESULT -->
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="section-label">
+                            РЕЗУЛЬТАТ
+                        </div>
+
+                        <h2 id="latestTitle">
+                            Пока нет данных
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="latestDetails"
+                    class="latest-details"
+                >
+
+                    <div class="empty-practice">
+                        Добавь первый пробник,
+                        чтобы здесь появился разбор.
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         TAB: TRAINING
+    ========================= -->
+
+    <section
+        class="practice-tab-content"
+        id="tab-training"
+    >
+
+        <section class="panel">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <div class="section-label">
+                        ТРЕНИРОВКА
+                    </div>
+
+                    <h2>
+                        Быстрая практика
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="training-grid">
+
+
+                <button
+                    class="training-card"
+                    data-training="История Казахстана"
+                >
+
+                    <span class="training-icon history">
+                        KZ
+                    </span>
+
+                    <strong>
+                        История Казахстана
+                    </strong>
+
+                    <small>
+                        Теория · тесты · ошибки
+                    </small>
+
+                </button>
+
+
+                <button
+                    class="training-card"
+                    data-training="Алгебра"
+                >
+
+                    <span class="training-icon math">
+                        x²
+                    </span>
+
+                    <strong>
+                        Алгебра
+                    </strong>
+
+                    <small>
+                        Задачи · темы · сложность
+                    </small>
+
+                </button>
+
+
+                <button
+                    class="training-card"
+                    data-training="Информатика"
+                >
+
+                    <span class="training-icon info">
+                        { }
+                    </span>
+
+                    <strong>
+                        Информатика
+                    </strong>
+
+                    <small>
+                        ЕНТ · алгоритмы · код
+                    </small>
+
+                </button>
+
+
+                <button
+                    class="training-card"
+                    data-training="English"
+                >
+
+                    <span class="training-icon english">
+                        EN
+                    </span>
+
+                    <strong>
+                        English
+                    </strong>
+
+                    <small>
+                        Grammar · Reading · Vocabulary
+                    </small>
+
+                </button>
+
+
+                <button
+                    class="training-card"
+                    data-training="AET"
+                >
+
+                    <span class="training-icon aet">
+                        AET
+                    </span>
+
+                    <strong>
+                        AET
+                    </strong>
+
+                    <small>
+                        Адаптивная тренировка
+                    </small>
+
+                </button>
+
+
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- =========================
+         TAB: ERRORS
+    ========================= -->
+
+    <section
+        class="practice-tab-content"
+        id="tab-errors"
+    >
+
+        <div class="practice-grid">
+
+
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="section-label">
+                            РАЗБОР
+                        </div>
+
+                        <h2>
+                            База ошибок
+                        </h2>
+
+                    </div>
+
+
+                    <button
+                        class="secondary-button"
+                        id="addErrorButton"
+                    >
+                        + Добавить ошибку
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="errorsList"
+                    class="errors-list"
+                ></div>
+
+            </section>
+
+
+            <section class="panel error-summary">
+
+                <div class="section-label">
+                    КОНТРОЛЬ
+                </div>
+
+                <div
+                    class="error-number"
+                    id="openErrors"
+                >
+                    0
+                </div>
+
+                <h3>
+                    ошибок требуют повторения
+                </h3>
+
+                <p>
+                    После исправления отмечай ошибку
+                    как закрытую. Так база ошибок
+                    становится твоей персональной
+                    картой слабых мест.
+                </p>
+
+
+                <div class="error-mini-stats">
+
+                    <div>
+
+                        <strong id="allErrors">
+                            0
+                        </strong>
+
+                        <span>
+                            всего
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong id="fixedErrors">
+                            0
+                        </strong>
+
+                        <span>
+                            исправлено
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <span>
+            AITU Journey
+        </span>
+
+        <span>
+            Практика · ЕНТ · AET · Ошибки
+        </span>
+
+    </footer>
+
+</main>
+
+
+<!-- =========================
+     TEST MODAL
+========================= -->
+
+<div
+    class="modal"
+    id="testModal"
+>
+
+    <div class="modal-card">
+
+        <button
+            class="modal-close"
+            data-close="testModal"
+        >
+            ×
+        </button>
+
+
+        <div class="section-label">
+            НОВЫЙ РЕЗУЛЬТАТ
+        </div>
+
+        <h2>
+            Добавить пробник
+        </h2>
+
+
+        <form id="testForm">
+
+
+            <label>
+
+                Тип
+
+                <select name="type">
+
+                    <option value="ЕНТ">
+                        ЕНТ
+                    </option>
+
+                    <option value="AET">
+                        AET
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <label>
+
+                Название
+
+                <input
+                    name="name"
+                    type="text"
+                    placeholder="Пробник №1"
+                    required
+                >
+
+            </label>
+
+
+            <div class="form-row">
+
+                <label>
+
+                    Дата
+
+                    <input
+                        name="date"
+                        type="date"
+                        required
+                    >
+
+                </label>
+
+
+                <label>
+
+                    Баллы
+
+                    <input
+                        name="score"
+                        type="number"
+                        min="0"
+                        max="140"
+                        placeholder="0"
+                        required
+                    >
+
+                </label>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <label>
+
+                    Правильных
+
+                    <input
+                        name="correct"
+                        type="number"
+                        min="0"
+                        placeholder="—"
+                    >
+
+                </label>
+
+
+                <label>
+
+                    Всего заданий
+
+                    <input
+                        name="total"
+                        type="number"
+                        min="1"
+                        placeholder="—"
+                    >
+
+                </label>
+
+            </div>
+
+
+            <label>
+
+                Комментарий
+
+                <textarea
+                    name="note"
+                    rows="3"
+                    placeholder="Что получилось / что нужно повторить"
+                ></textarea>
+
+            </label>
+
+
+            <button
+                class="primary-button full-width"
+                type="submit"
+            >
+                Сохранить результат
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     ERROR MODAL
+========================= -->
+
+<div
+    class="modal"
+    id="errorModal"
+>
+
+    <div class="modal-card">
+
+        <button
+            class="modal-close"
+            data-close="errorModal"
+        >
+            ×
+        </button>
+
+
+        <div class="section-label">
+            БАЗА ОШИБОК
+        </div>
+
+        <h2>
+            Добавить ошибку
+        </h2>
+
+
+        <form id="errorForm">
+
+
+            <label>
+
+                Предмет
+
+                <select name="subject">
+
+                    <option>
+                        История Казахстана
+                    </option>
+
+                    <option>
+                        Алгебра
+                    </option>
+
+                    <option>
+                        Информатика
+                    </option>
+
+                    <option>
+                        English
+                    </option>
+
+                    <option>
+                        AET
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <label>
+
+                Тема
+
+                <input
+                    name="topic"
+                    type="text"
+                    placeholder="Например: Производная"
+                    required
+                >
+
+            </label>
+
+
+            <label>
+
+                Вопрос / задача
+
+                <textarea
+                    name="question"
+                    rows="3"
+                    placeholder="Кратко запиши, где ошибся"
+                    required
+                ></textarea>
+
+            </label>
+
+
+            <label>
+
+                Причина ошибки
+
+                <select name="reason">
+
+                    <option>
+                        Не знаю тему
+                    </option>
+
+                    <option>
+                        Невнимательность
+                    </option>
+
+                    <option>
+                        Ошибка в формуле
+                    </option>
+
+                    <option>
+                        Не хватило времени
+                    </option>
+
+                    <option>
+                        Неправильно понял вопрос
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <button
+                class="primary-button full-width"
+                type="submit"
+            >
+                Добавить в базу
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="data.js"></script>
+<script src="tests.js"></script>
+
+</body>
+</html>

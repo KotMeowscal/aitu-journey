@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AET — AITU Journey</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="aet.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">A</div>
+            <div class="logo-text">
+                <strong>AITU</strong>
+                <span>Journey</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="index.html" class="nav-item">
+                <span class="nav-icon">⌂</span>
+                <span>Главная</span>
+            </a>
+
+            <a href="preparation.html" class="nav-item">
+                <span class="nav-icon">◫</span>
+                <span>Подготовка</span>
+            </a>
+
+            <a href="subjects.html" class="nav-item">
+                <span class="nav-icon">✓</span>
+                <span>Предметы</span>
+            </a>
+
+            <a href="notes.html" class="nav-item">
+            <span class="nav-icon">▤</span>
+            <span>Конспекты</span>
+        </a>
+
+            <a href="tests.html" class="nav-item">
+                <span class="nav-icon">▣</span>
+                <span>Практика</span>
+            </a>
+
+            <a href="aet.html" class="nav-item active">
+                <span class="nav-icon">↗</span>
+                <span>AET</span>
+            </a>
+
+            <a href="schedule.html" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span>Расписание</span>
+            </a>
+
+            <a href="analytics.html" class="nav-item">
+                <span class="nav-icon">◒</span>
+                <span>Аналитика</span>
+            </a>
+
+            <a href="goals.html" class="nav-item">
+                <span class="nav-icon">◎</span>
+                <span>Цели</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <span class="nav-icon">★</span>
+                <span>Достижения</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon">⚙</span>
+                <span>Настройки</span>
+            </a>
+
+            <div class="sidebar-version">
+                AITU Journey v1.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <div class="topbar">
+
+            <div>
+                <div class="breadcrumb">Подготовка / AET</div>
+
+                <h1>AET</h1>
+
+                <p class="page-subtitle">
+                    Подготовка к вступительному тестированию
+                </p>
+            </div>
+
+            <div class="aet-header-actions">
+
+                <button
+                    class="btn btn-secondary"
+                    type="button"
+                    id="clearAllButton"
+                >
+                    Очистить всё
+                </button>
+
+                <button
+                    class="btn btn-primary"
+                    type="button"
+                    id="addSessionButton"
+                >
+                    + Добавить занятие
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO -->
+        <section class="aet-hero">
+
+            <div class="aet-hero-content">
+
+                <div class="aet-hero-label">
+                    ТЕКУЩИЙ ПРОГРЕСС
+                </div>
+
+                <div class="aet-hero-score">
+                    <span id="overallProgress">0</span>
+                    <small>/ 100</small>
+                </div>
+
+                <div
+                    class="aet-hero-level"
+                    id="currentLevel"
+                >
+                    Начальный уровень
+                </div>
+
+                <div class="aet-hero-progress">
+
+                    <div
+                        class="aet-hero-progress-bar"
+                        id="overallProgressBar"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATS -->
+        <section class="aet-stats">
+
+            <div class="aet-stat-card">
+
+                <span class="aet-stat-label">
+                    Занятий
+                </span>
+
+                <strong id="totalSessions">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="aet-stat-card">
+
+                <span class="aet-stat-label">
+                    Время
+                </span>
+
+                <strong>
+                    <span id="totalMinutes">0</span>
+                    <small>мин</small>
+                </strong>
+
+            </div>
+
+
+            <div class="aet-stat-card">
+
+                <span class="aet-stat-label">
+                    Средний балл
+                </span>
+
+                <strong>
+                    <span id="averageScore">—</span>
+                    <small>%</small>
+                </strong>
+
+            </div>
+
+
+            <div class="aet-stat-card">
+
+                <span class="aet-stat-label">
+                    Серия
+                </span>
+
+                <strong>
+                    <span id="streak">0</span>
+                    <small>дн.</small>
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- SKILLS -->
+        <section class="aet-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Навыки</h2>
+
+                    <p>
+                        Прогресс по основным направлениям AET
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="aet-skills-grid">
+
+
+                <!-- VOCABULARY -->
+                <div class="skill-card">
+
+                    <div class="skill-card-top">
+
+                        <div class="skill-icon">
+                            Aa
+                        </div>
+
+                        <div>
+                            <h3>Vocabulary</h3>
+                            <span>Словарный запас</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill-progress">
+
+                        <div
+                            class="skill-progress-bar"
+                            id="vocabularyBar"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="skill-footer">
+
+                        <span>Прогресс</span>
+
+                        <strong id="vocabularyProgress">
+                            0%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GRAMMAR -->
+                <div class="skill-card">
+
+                    <div class="skill-card-top">
+
+                        <div class="skill-icon">
+                            G
+                        </div>
+
+                        <div>
+                            <h3>Grammar</h3>
+                            <span>Грамматика</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill-progress">
+
+                        <div
+                            class="skill-progress-bar"
+                            id="grammarBar"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="skill-footer">
+
+                        <span>Прогресс</span>
+
+                        <strong id="grammarProgress">
+                            0%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- READING -->
+                <div class="skill-card">
+
+                    <div class="skill-card-top">
+
+                        <div class="skill-icon">
+                            R
+                        </div>
+
+                        <div>
+                            <h3>Reading</h3>
+                            <span>Чтение</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill-progress">
+
+                        <div
+                            class="skill-progress-bar"
+                            id="readingBar"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="skill-footer">
+
+                        <span>Прогресс</span>
+
+                        <strong id="readingProgress">
+                            0%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LISTENING -->
+                <div class="skill-card">
+
+                    <div class="skill-card-top">
+
+                        <div class="skill-icon">
+                            L
+                        </div>
+
+                        <div>
+                            <h3>Listening</h3>
+                            <span>Аудирование</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill-progress">
+
+                        <div
+                            class="skill-progress-bar"
+                            id="listeningBar"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="skill-footer">
+
+                        <span>Прогресс</span>
+
+                        <strong id="listeningProgress">
+                            0%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AET PRACTICE -->
+                <div class="skill-card">
+
+                    <div class="skill-card-top">
+
+                        <div class="skill-icon">
+                            A
+                        </div>
+
+                        <div>
+                            <h3>AET Practice</h3>
+                            <span>Практика тестов</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="skill-progress">
+
+                        <div
+                            class="skill-progress-bar"
+                            id="aetPracticeBar"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="skill-footer">
+
+                        <span>Прогресс</span>
+
+                        <strong id="aetPracticeProgress">
+                            0%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WEAK PLACES -->
+        <section class="aet-two-columns">
+
+
+            <div class="aet-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h2>
+                            Слабые места
+                        </h2>
+
+                        <p>
+                            Направления, которым стоит уделить внимание
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="weak-list"
+                    id="weakPlaces"
+                >
+
+                    <div class="empty-state">
+                        Пока недостаточно данных.
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="aet-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h2>
+                            Лучший результат
+                        </h2>
+
+                        <p>
+                            Твой максимальный результат AET
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="best-score"
+                    id="bestScore"
+                >
+                    —
+                </div>
+
+
+                <div class="best-score-label">
+                    Добавь первый результат теста
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TODAY -->
+        <section class="aet-panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h2>
+                        Сегодня
+                    </h2>
+
+                    <p>
+                        Занятия по AET за текущий день
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="todaySessions"
+                class="session-list"
+            >
+
+                <div class="empty-state">
+                    Сегодня занятий ещё нет.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTORY -->
+        <section class="aet-panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h2>
+                        История
+                    </h2>
+
+                    <p>
+                        Все занятия по AET
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="sessionHistory"
+                class="session-history"
+            >
+
+                <div class="empty-state">
+                    История пока пуста.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- MODAL -->
+<div
+    class="modal-overlay"
+    id="sessionModal"
+>
+
+    <div class="modal">
+
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2>
+                    Добавить занятие
+                </h2>
+
+                <p>
+                    Запиши результат подготовки к AET
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="sessionForm">
+
+
+            <div class="form-group">
+
+                <label for="skill">
+                    Навык
+                </label>
+
+                <select
+                    id="skill"
+                    required
+                >
+
+                    <option value="Vocabulary">
+                        Vocabulary
+                    </option>
+
+                    <option value="Grammar">
+                        Grammar
+                    </option>
+
+                    <option value="Reading">
+                        Reading
+                    </option>
+
+                    <option value="Listening">
+                        Listening
+                    </option>
+
+                    <option value="AET Practice">
+                        AET задания
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="sessionTitle">
+                    Название занятия
+                </label>
+
+                <input
+                    type="text"
+                    id="sessionTitle"
+                    placeholder="Например: Grammar test"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label for="minutes">
+                        Время, мин
+                    </label>
+
+                    <input
+                        type="number"
+                        id="minutes"
+                        min="1"
+                        max="600"
+                        placeholder="30"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="sessionDate">
+                        Дата
+                    </label>
+
+                    <input
+                        type="date"
+                        id="sessionDate"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="sessionScore">
+                    Результат, %
+                </label>
+
+                <input
+                    type="number"
+                    id="sessionScore"
+                    min="0"
+                    max="100"
+                    placeholder="Например: 75"
+                >
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    id="cancelModal"
+                >
+                    Отмена
+                </button>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    Сохранить
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="data.js"></script>
+<script src="aet.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    console.log("AET BUTTON FIX: ЗАПУЩЕН");
+
+    const button = document.getElementById("addSessionButton");
+    const modal = document.getElementById("sessionModal");
+    const closeButton = document.getElementById("closeModal");
+    const cancelButton = document.getElementById("cancelModal");
+
+    console.log("AET button:", button);
+    console.log("AET modal:", modal);
+
+    /* =========================================
+       ОТКРЫТИЕ МОДАЛКИ
+       ========================================= */
+
+    if (button && modal) {
+
+        button.onclick = function (event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            console.log("AET: кнопка нажата");
+
+            modal.classList.add("active");
+
+            modal.style.setProperty(
+                "display",
+                "flex",
+                "important"
+            );
+
+            modal.style.setProperty(
+                "visibility",
+                "visible",
+                "important"
+            );
+
+            modal.style.setProperty(
+                "opacity",
+                "1",
+                "important"
+            );
+
+            modal.style.setProperty(
+                "pointer-events",
+                "auto",
+                "important"
+            );
+
+            modal.style.setProperty(
+                "position",
+                "fixed",
+                "important"
+            );
+
+            modal.style.setProperty(
+                "inset",
+                "0",
+                "important"
+            );
+
+            modal.style.setProperty(
+                "z-index",
+                "9999999",
+                "important"
+            );
+
+            modal.style.setProperty(
+                "align-items",
+                "center",
+                "important"
+            );
+
+            modal.style.setProperty(
+                "justify-content",
+                "center",
+                "important"
+            );
+
+            document.body.style.overflow = "hidden";
+
+            /* дата */
+
+            const date =
+                document.getElementById("sessionDate");
+
+            if (date) {
+                const now = new Date();
+
+                const year =
+                    now.getFullYear();
+
+                const month =
+                    String(
+                        now.getMonth() + 1
+                    ).padStart(2, "0");
+
+                const day =
+                    String(
+                        now.getDate()
+                    ).padStart(2, "0");
+
+                date.value =
+                    `${year}-${month}-${day}`;
+            }
+
+            /* минуты */
+
+            const minutes =
+                document.getElementById("minutes");
+
+            if (minutes) {
+                minutes.value = "30";
+            }
+
+            /* название */
+
+            const title =
+                document.getElementById("sessionTitle");
+
+            if (title) {
+
+                title.value = "";
+
+                setTimeout(function () {
+                    title.focus();
+                }, 100);
+
+            }
+
+            /* результат */
+
+            const score =
+                document.getElementById("sessionScore");
+
+            if (score) {
+                score.value = "";
+            }
+
+        };
+
+    }
+
+
+    /* =========================================
+       ЗАКРЫТИЕ КРЕСТИКОМ
+       ========================================= */
+
+    function forceCloseModal() {
+
+        if (!modal) {
+            return;
+        }
+
+        modal.classList.remove("active");
+
+        modal.style.setProperty(
+            "display",
+            "none",
+            "important"
+        );
+
+        modal.style.visibility = "hidden";
+        modal.style.opacity = "0";
+        modal.style.pointerEvents = "none";
+
+        document.body.style.overflow = "";
+
+    }
+
+
+    if (closeButton) {
+
+        closeButton.onclick = function (event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            forceCloseModal();
+
+        };
+
+    }
+
+
+    /* =========================================
+       ОТМЕНА
+       ========================================= */
+
+    if (cancelButton) {
+
+        cancelButton.onclick = function (event) {
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            forceCloseModal();
+
+        };
+
+    }
+
+
+    /* =========================================
+       КЛИК ПО ЗАТЕМНЕНИЮ
+       ========================================= */
+
+    if (modal) {
+
+        modal.onclick = function (event) {
+
+            if (event.target === modal) {
+                forceCloseModal();
+            }
+
+        };
+
+    }
+
+
+    /* =========================================
+       ESC
+       ========================================= */
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Escape" &&
+                modal &&
+                modal.classList.contains("active")
+            ) {
+
+                forceCloseModal();
+
+            }
+
+        }
+    );
+
+});
+</script>
+
+</body>
+</html>

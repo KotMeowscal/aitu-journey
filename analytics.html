@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AITU Journey — Аналитика</title>
+
+    <!-- Общий стиль проекта -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Стиль именно страницы аналитики -->
+    <link rel="stylesheet" href="analytics.css">
+
+    <!-- Шрифт -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                A
+            </div>
+
+            <div>
+                <div class="logo-title">
+                    AITU
+                </div>
+
+                <div class="logo-subtitle">
+                    JOURNEY
+                </div>
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <!-- Главная -->
+
+            <a href="index.html" class="nav-item">
+
+                <span class="nav-icon">
+                    ⌂
+                </span>
+
+                <span>
+                    Главная
+                </span>
+
+            </a>
+
+
+            <!-- Подготовка -->
+
+            <a href="preparation.html" class="nav-item">
+
+                <span class="nav-icon">
+                    ◫
+                </span>
+
+                <span>
+                    Подготовка
+                </span>
+
+            </a>
+
+
+            <!-- Предметы -->
+
+            <a href="subjects.html" class="nav-item">
+
+                <span class="nav-icon">
+                    ✓
+                </span>
+
+                <span>
+                    Предметы
+                </span>
+
+            </a>
+
+            <a href="notes.html" class="nav-item">
+            <span class="nav-icon">▤</span>
+            <span>Конспекты</span>
+        </a>
+
+
+            <!-- Практика -->
+
+            <a href="tests.html" class="nav-item">
+
+                <span class="nav-icon">
+                    ▣
+                </span>
+
+                <span>
+                    Практика
+                </span>
+
+            </a>
+
+
+            <a href="aet.html" class="nav-item">
+                <span class="nav-icon">↗</span>
+                <span>AET</span>
+            </a>
+
+            <a href="schedule.html" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span>Расписание</span>
+            </a>
+
+
+            <!-- Аналитика -->
+
+            <a href="analytics.html" class="nav-item active">
+
+                <span class="nav-icon">
+                    ↗
+                </span>
+
+                <span>
+                    Аналитика
+                </span>
+
+            </a>
+
+
+            <!-- Цели -->
+
+            <a href="goals.html" class="nav-item">
+
+                <span class="nav-icon">
+                    ◎
+                </span>
+
+                <span>
+                    Цели
+                </span>
+
+            </a>
+
+
+            <!-- Достижения -->
+
+            <a href="achievements.html" class="nav-item">
+
+                <span class="nav-icon">
+                    ★
+                </span>
+
+                <span>
+                    Достижения
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- Нижняя часть меню -->
+
+        <div class="sidebar-bottom">
+
+            <a href="settings.html" class="nav-item">
+
+                <span class="nav-icon">
+                    ⚙
+                </span>
+
+                <span>
+                    Настройки
+                </span>
+
+            </a>
+
+
+            <div class="sidebar-version">
+                AITU Journey v1.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main">
+
+
+        <!-- =================================================
+             TOPBAR
+        ================================================== -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="page-label">
+                    АНАЛИТИКА ПОДГОТОВКИ
+                </div>
+
+                <h1>
+                    Твой прогресс
+                </h1>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="date-box">
+
+                    <span class="date-icon">
+                        ◷
+                    </span>
+
+                    <span id="currentDate"></span>
+
+                </div>
+
+
+                <div class="profile">
+
+                    <div class="avatar">
+                        Н
+                    </div>
+
+                    <div>
+
+                        <div class="profile-name">
+                            Никита
+                        </div>
+
+                        <div class="profile-role">
+                            9 класс · AITU
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+             OVERVIEW
+        ================================================== -->
+
+        <section class="analytics-overview">
+
+
+            <!-- Средний ENT -->
+
+            <article class="analytics-stat">
+
+                <div class="analytics-stat-top">
+
+                    <span>
+                        Средний ENT
+                    </span>
+
+                    <span class="analytics-stat-icon purple">
+                        ↗
+                    </span>
+
+                </div>
+
+                <strong id="averageEnt">
+                    —
+                </strong>
+
+                <small id="averageEntHint">
+                    Добавь пробники в Практике
+                </small>
+
+            </article>
+
+
+
+            <!-- До цели -->
+
+            <article class="analytics-stat">
+
+                <div class="analytics-stat-top">
+
+                    <span>
+                        До цели 105+
+                    </span>
+
+                    <span class="analytics-stat-icon blue">
+                        ◎
+                    </span>
+
+                </div>
+
+                <strong id="distanceEnt">
+                    —
+                </strong>
+
+                <small id="distanceEntHint">
+                    по последнему результату
+                </small>
+
+            </article>
+
+
+
+            <!-- Учёба за неделю -->
+
+            <article class="analytics-stat">
+
+                <div class="analytics-stat-top">
+
+                    <span>
+                        Учёба за 7 дней
+                    </span>
+
+                    <span class="analytics-stat-icon green">
+                        ◷
+                    </span>
+
+                </div>
+
+                <strong id="weekMinutes">
+                    0 ч
+                </strong>
+
+                <small id="weekMinutesHint">
+                    цель: 7 ч
+                </small>
+
+            </article>
+
+
+
+            <!-- Серия -->
+
+            <article class="analytics-stat">
+
+                <div class="analytics-stat-top">
+
+                    <span>
+                        Серия
+                    </span>
+
+                    <span class="analytics-stat-icon orange">
+                        ★
+                    </span>
+
+                </div>
+
+                <strong id="streak">
+                    0 дней
+                </strong>
+
+                <small>
+                    дней подряд с активностью
+                </small>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ANALYTICS GRID
+        ================================================== -->
+
+        <section class="analytics-grid">
+
+
+            <!-- =================================================
+                 ENT CHART
+            ================================================== -->
+
+            <article class="panel ent-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="panel-kicker">
+                            ENT
+                        </div>
+
+                        <h2>
+                            Движение к 105+
+                        </h2>
+
+                    </div>
+
+
+                    <div class="period-switch" id="entPeriod">
+
+                        <button
+                            class="period-btn active"
+                            data-period="all"
+                        >
+                            Всё
+                        </button>
+
+                        <button
+                            class="period-btn"
+                            data-period="3"
+                        >
+                            3 мес.
+                        </button>
+
+                        <button
+                            class="period-btn"
+                            data-period="10"
+                        >
+                            10
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- Краткая статистика -->
+
+                <div class="ent-summary">
+
+                    <div>
+
+                        <span>
+                            Лучший результат
+                        </span>
+
+                        <strong id="bestEnt">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Последний
+                        </span>
+
+                        <strong id="lastEnt">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Цель
+                        </span>
+
+                        <strong>
+                            105+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- График -->
+
+                <div
+                    class="ent-chart"
+                    id="entChart"
+                >
+
+                    <div class="chart-empty">
+                        Результаты пробников появятся здесь
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =================================================
+                 SUBJECTS
+            ================================================== -->
+
+            <article class="panel subject-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="panel-kicker">
+                            ПРЕДМЕТЫ
+                        </div>
+
+                        <h2>
+                            Баланс подготовки
+                        </h2>
+
+                    </div>
+
+                    <span class="panel-note">
+                        по времени
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="subject-bars"
+                    id="subjectBars"
+                ></div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CALENDAR
+        ================================================== -->
+
+        <section class="panel calendar-panel">
+
+
+            <div class="panel-header calendar-header">
+
+                <div>
+
+                    <div class="panel-kicker">
+                        ИСТОРИЯ АКТИВНОСТИ
+                    </div>
+
+                    <h2>
+                        Календарь подготовки
+                    </h2>
+
+                    <p>
+                        Открой любой день, чтобы посмотреть,
+                        что именно ты изучал.
+                    </p>
+
+                </div>
+
+
+
+                <div class="calendar-actions">
+
+
+                    <!-- Сегодня -->
+
+                    <button
+                        class="calendar-today"
+                        id="todayBtn"
+                    >
+                        Сегодня
+                    </button>
+
+
+                    <!-- Переключение месяцев -->
+
+                    <div class="calendar-nav">
+
+                        <button
+                            id="prevMonth"
+                            aria-label="Предыдущий месяц"
+                        >
+                            ‹
+                        </button>
+
+
+                        <strong id="monthTitle"></strong>
+
+
+                        <button
+                            id="nextMonth"
+                            aria-label="Следующий месяц"
+                        >
+                            ›
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CALENDAR LEGEND
+            ================================================== -->
+
+            <div class="calendar-legend">
+
+                <span>
+                    Меньше
+                </span>
+
+                <i class="level-0"></i>
+
+                <i class="level-1"></i>
+
+                <i class="level-2"></i>
+
+                <i class="level-3"></i>
+
+                <i class="level-4"></i>
+
+                <span>
+                    Больше
+                </span>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 WEEK DAYS
+            ================================================== -->
+
+            <div class="calendar-weekdays">
+
+                <span>
+                    Пн
+                </span>
+
+                <span>
+                    Вт
+                </span>
+
+                <span>
+                    Ср
+                </span>
+
+                <span>
+                    Чт
+                </span>
+
+                <span>
+                    Пт
+                </span>
+
+                <span>
+                    Сб
+                </span>
+
+                <span>
+                    Вс
+                </span>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CALENDAR GRID
+            ================================================== -->
+
+            <div
+                class="calendar-grid"
+                id="calendarGrid"
+            ></div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             DAY DETAILS + WEAK AREAS
+        ================================================== -->
+
+        <section class="analytics-grid bottom-grid">
+
+
+            <!-- =================================================
+                 SELECTED DAY
+            ================================================== -->
+
+            <article class="panel day-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="panel-kicker">
+                            ВЫБРАННЫЙ ДЕНЬ
+                        </div>
+
+                        <h2 id="selectedDateTitle">
+                            Сегодня
+                        </h2>
+
+                    </div>
+
+
+                    <span
+                        class="day-total"
+                        id="selectedDayTotal"
+                    >
+                        0 мин
+                    </span>
+
+                </div>
+
+
+
+                <!-- Список активности -->
+
+                <div
+                    class="day-list"
+                    id="dayList"
+                >
+
+                    <div class="day-empty">
+
+                        <span>
+                            ○
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Активности пока нет
+                            </strong>
+
+                            <p>
+                                Выполненные задачи и занятия
+                                будут появляться здесь.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- =================================================
+                 WEAK AREAS
+            ================================================== -->
+
+            <article class="panel weak-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="panel-kicker">
+                            ФОКУС
+                        </div>
+
+                        <h2>
+                            Что требует внимания
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="focus-list">
+
+
+                    <!-- English -->
+
+                    <div class="focus-item">
+
+                        <div class="focus-icon">
+                            EN
+                        </div>
+
+                        <div class="focus-content">
+
+                            <strong>
+                                English
+                            </strong>
+
+                            <span>
+                                Главная зона роста
+                            </span>
+
+                        </div>
+
+                        <b>
+                            39%
+                        </b>
+
+                    </div>
+
+
+
+                    <!-- История -->
+
+                    <div class="focus-item">
+
+                        <div class="focus-icon">
+                            KZ
+                        </div>
+
+                        <div class="focus-content">
+
+                            <strong>
+                                История Казахстана
+                            </strong>
+
+                            <span>
+                                Нужно увеличить регулярность
+                            </span>
+
+                        </div>
+
+                        <b>
+                            68%
+                        </b>
+
+                    </div>
+
+
+
+                    <!-- Информатика -->
+
+                    <div class="focus-item positive">
+
+                        <div class="focus-icon">
+                            IT
+                        </div>
+
+                        <div class="focus-content">
+
+                            <strong>
+                                Информатика
+                            </strong>
+
+                            <span>
+                                Сильная сторона
+                            </span>
+
+                        </div>
+
+                        <b>
+                            81%
+                        </b>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- =================================================
+             FOOTER NOTE
+        ================================================== -->
+
+        <div class="analytics-footer-note">
+
+            Данные сохраняются локально в браузере.
+            Когда подключим единую базу AITU Journey,
+            эта страница будет автоматически собирать
+            историю со всех разделов.
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================== -->
+
+<script src="data.js"></script>
+<script src="analytics.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Конспекты — AITU Journey</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="notes.css">
+</head>
+
+<body class="notes-page">
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">A</div>
+
+        <div class="logo-text">
+            <strong>AITU Journey</strong>
+            <span>Мой путь к AITU</span>
+        </div>
+    </div>
+
+
+    <nav class="navigation">
+
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Главная</span>
+        </a>
+
+        <a href="preparation.html" class="nav-item">
+            <span class="nav-icon">◷</span>
+            <span>Подготовка</span>
+        </a>
+
+        <a href="subjects.html" class="nav-item">
+            <span class="nav-icon">▦</span>
+            <span>Предметы</span>
+        </a>
+
+        <a href="notes.html" class="nav-item active">
+            <span class="nav-icon">▤</span>
+            <span>Конспекты</span>
+        </a>
+
+        <a href="tests.html" class="nav-item">
+            <span class="nav-icon">✓</span>
+            <span>Практика</span>
+        </a>
+
+        <a href="aet.html" class="nav-item">
+            <span class="nav-icon">A</span>
+            <span>AET</span>
+        </a>
+
+        <a href="schedule.html" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span>Расписание</span>
+        </a>
+
+
+        <a href="analytics.html" class="nav-item">
+            <span class="nav-icon">◔</span>
+            <span>Аналитика</span>
+        </a>
+
+        <a href="goals.html" class="nav-item">
+            <span class="nav-icon">◎</span>
+            <span>Цели</span>
+        </a>
+
+        <a href="achievements.html" class="nav-item">
+            <span class="nav-icon">◆</span>
+            <span>Достижения</span>
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <a href="settings.html" class="nav-item">
+            <span class="nav-icon">⚙</span>
+            <span>Настройки</span>
+        </a>
+
+        <div class="sidebar-version">
+            AITU Journey v1.0
+        </div>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div>
+            <div class="page-label">МОИ ЗНАНИЯ</div>
+            <h1>Конспекты</h1>
+        </div>
+
+
+        <div class="notes-top-actions">
+
+            <button
+                class="notes-action-button"
+                id="exportBtn"
+                type="button"
+            >
+                ↓ Экспорт
+            </button>
+
+            <button
+                class="notes-action-button"
+                id="importBtn"
+                type="button"
+            >
+                ↑ Импорт
+            </button>
+
+            <input
+                type="file"
+                id="importFile"
+                accept=".json,application/json"
+                hidden
+            >
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         NOTES LAYOUT
+    ===================================================== -->
+
+    <section class="notes-layout">
+
+
+        <!-- =================================================
+             LEFT SIDEBAR
+        ================================================= -->
+
+        <aside class="notes-sidebar">
+
+            <div class="notes-search">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Поиск по конспектам..."
+                    autocomplete="off"
+                >
+
+                <button
+                    class="search-clear"
+                    id="clearSearch"
+                    type="button"
+                    title="Очистить"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="notes-sidebar-title">
+                ПРЕДМЕТЫ
+            </div>
+
+
+            <div class="subject-list" id="subjectList">
+
+                <button
+                    class="subject-item active"
+                    data-subject="all"
+                    type="button"
+                >
+                    <span class="subject-item-icon all-icon">▤</span>
+                    <span>Все конспекты</span>
+                    <span class="subject-count" id="countAll">0</span>
+                </button>
+
+
+                <button
+                    class="subject-item"
+                    data-subject="mathematics"
+                    type="button"
+                >
+                    <span class="subject-item-icon">📐</span>
+                    <span>Математика</span>
+                    <span class="subject-count" id="countMathematics">0</span>
+                </button>
+
+
+                <button
+                    class="subject-item"
+                    data-subject="informatics"
+                    type="button"
+                >
+                    <span class="subject-item-icon">💻</span>
+                    <span>Информатика</span>
+                    <span class="subject-count" id="countInformatics">0</span>
+                </button>
+
+
+                <button
+                    class="subject-item"
+                    data-subject="english"
+                    type="button"
+                >
+                    <span class="subject-item-icon">🇬🇧</span>
+                    <span>English</span>
+                    <span class="subject-count" id="countEnglish">0</span>
+                </button>
+
+
+                <button
+                    class="subject-item"
+                    data-subject="history"
+                    type="button"
+                >
+                    <span class="subject-item-icon">🇰🇿</span>
+                    <span>История Казахстана</span>
+                    <span class="subject-count" id="countHistory">0</span>
+                </button>
+
+
+                <button
+                    class="subject-item"
+                    data-subject="aet"
+                    type="button"
+                >
+                    <span class="subject-item-icon">🎯</span>
+                    <span>AET</span>
+                    <span class="subject-count" id="countAet">0</span>
+                </button>
+
+            </div>
+
+
+            <div class="notes-sidebar-divider"></div>
+
+
+            <div class="notes-sidebar-title">
+                ФИЛЬТРЫ
+            </div>
+
+
+            <button
+                class="filter-item"
+                id="favoritesFilter"
+                type="button"
+            >
+                <span>★</span>
+                <span>Избранное</span>
+                <span class="subject-count" id="countFavorites">0</span>
+            </button>
+
+
+            <div class="notes-sidebar-bottom">
+
+                <div class="storage-status">
+
+                    <div class="storage-status-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <strong>Данные защищены</strong>
+                        <span>Автосохранение включено</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =================================================
+             CENTER — NOTE LIST
+        ================================================= -->
+
+        <section class="notes-content">
+
+            <div class="notes-content-header">
+
+                <div>
+
+                    <div
+                        class="notes-content-label"
+                        id="currentSubjectLabel"
+                    >
+                        ВСЕ КОНСПЕКТЫ
+                    </div>
+
+                    <h2 id="currentSubjectTitle">
+                        Все конспекты
+                    </h2>
+
+                </div>
+
+
+                <button
+                    class="new-note-button"
+                    id="newNoteBtn"
+                    type="button"
+                >
+                    <span>+</span>
+                    Новый конспект
+                </button>
+
+            </div>
+
+
+            <!-- TAGS -->
+
+            <div
+                class="tags-toolbar"
+                id="tagsToolbar"
+            >
+
+                <span class="tags-toolbar-label">
+                    Теги:
+                </span>
+
+                <div
+                    class="tags-list"
+                    id="tagsList"
+                ></div>
+
+            </div>
+
+
+            <!-- NOTE LIST -->
+
+            <div
+                class="notes-list"
+                id="notesList"
+            ></div>
+
+
+            <!-- EMPTY -->
+
+            <div
+                class="notes-empty"
+                id="notesEmpty"
+                hidden
+            >
+
+                <div class="notes-empty-icon">
+                    📖
+                </div>
+
+                <h3 id="emptyTitle">
+                    Здесь пока нет конспектов
+                </h3>
+
+                <p id="emptyDescription">
+                    Создай свой первый конспект и начни собирать знания.
+                </p>
+
+                <button
+                    class="new-note-button"
+                    id="emptyNewNoteBtn"
+                    type="button"
+                >
+                    + Создать конспект
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RIGHT — EDITOR
+        ================================================= -->
+
+        <section
+            class="note-editor"
+            id="noteEditor"
+        >
+
+            <!-- EMPTY EDITOR -->
+
+            <div
+                class="editor-empty"
+                id="editorEmpty"
+            >
+
+                <div class="editor-empty-icon">
+                    ✎
+                </div>
+
+                <h3>
+                    Выбери конспект
+                </h3>
+
+                <p>
+                    Здесь появится содержимое выбранного конспекта.
+                </p>
+
+                <button
+                    class="new-note-button"
+                    id="editorNewNoteBtn"
+                    type="button"
+                >
+                    + Новый конспект
+                </button>
+
+            </div>
+
+
+            <!-- WORKSPACE -->
+
+            <div
+                class="editor-workspace"
+                id="editorWorkspace"
+                hidden
+            >
+
+                <!-- EDITOR HEADER -->
+
+                <div class="editor-header">
+
+                    <button
+                        class="back-to-list"
+                        id="backToListBtn"
+                        type="button"
+                        title="Назад к списку"
+                    >
+                        ←
+                    </button>
+
+
+                    <div class="editor-status">
+
+                        <span
+                            class="save-indicator"
+                            id="saveIndicator"
+                        >
+                            ✓ Сохранено
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="editor-delete"
+                        id="deleteNoteBtn"
+                        type="button"
+                        title="Удалить конспект"
+                    >
+                        🗑
+                    </button>
+
+                </div>
+
+
+                <!-- EDITOR BODY -->
+
+                <div class="editor-body">
+
+                    <input
+                        class="note-title-input"
+                        id="noteTitle"
+                        type="text"
+                        placeholder="Название конспекта"
+                        maxlength="200"
+                        autocomplete="off"
+                    >
+
+
+                    <div class="editor-meta">
+
+                        <div
+                            class="editor-tags"
+                            id="editorTags"
+                        ></div>
+
+                        <button
+                            class="add-tag-button"
+                            id="addTagBtn"
+                            type="button"
+                        >
+                            + Добавить тег
+                        </button>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         RICH TEXT TOOLBAR
+                    ================================================= -->
+
+                    <div
+                        class="rich-editor-toolbar"
+                        id="richEditorToolbar"
+                    >
+
+                        <div class="toolbar-group">
+
+                            <button
+                                type="button"
+                                class="toolbar-button"
+                                data-command="bold"
+                                title="Жирный"
+                            >
+                                <strong>B</strong>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="toolbar-button"
+                                data-command="italic"
+                                title="Курсив"
+                            >
+                                <em>I</em>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="toolbar-button"
+                                data-command="underline"
+                                title="Подчёркивание"
+                            >
+                                <u>U</u>
+                            </button>
+
+                        </div>
+
+
+                        <div class="toolbar-divider"></div>
+
+
+                        <div class="toolbar-group">
+
+                            <button
+                                type="button"
+                                class="toolbar-button toolbar-wide"
+                                data-command="formatBlock"
+                                data-value="h2"
+                                title="Заголовок"
+                            >
+                                H2
+                            </button>
+
+                            <button
+                                type="button"
+                                class="toolbar-button toolbar-wide"
+                                data-command="formatBlock"
+                                data-value="h3"
+                                title="Подзаголовок"
+                            >
+                                H3
+                            </button>
+
+                        </div>
+
+
+                        <div class="toolbar-divider"></div>
+
+
+                        <div class="toolbar-group">
+
+                            <button
+                                type="button"
+                                class="toolbar-button"
+                                data-command="insertUnorderedList"
+                                title="Маркированный список"
+                            >
+                                •
+                            </button>
+
+                            <button
+                                type="button"
+                                class="toolbar-button"
+                                data-command="insertOrderedList"
+                                title="Нумерованный список"
+                            >
+                                1.
+                            </button>
+
+                            <button
+                                type="button"
+                                class="toolbar-button"
+                                data-command="formatBlock"
+                                data-value="blockquote"
+                                title="Цитата"
+                            >
+                                ❝
+                            </button>
+
+                        </div>
+
+
+                        <div class="toolbar-divider"></div>
+
+
+                        <div class="toolbar-group">
+
+                            <button
+                                type="button"
+                                class="toolbar-button"
+                                data-command="hiliteColor"
+                                data-value="#fff3a3"
+                                title="Выделить"
+                            >
+                                🖍
+                            </button>
+
+                            <button
+                                type="button"
+                                class="toolbar-button"
+                                data-command="insertHorizontalRule"
+                                title="Разделитель"
+                            >
+                                ─
+                            </button>
+
+                        </div>
+
+
+                        <div class="toolbar-divider"></div>
+
+
+                        <div class="toolbar-group">
+
+                            <button
+                                type="button"
+                                class="toolbar-button"
+                                data-command="undo"
+                                title="Отменить"
+                            >
+                                ↶
+                            </button>
+
+                            <button
+                                type="button"
+                                class="toolbar-button"
+                                data-command="redo"
+                                title="Повторить"
+                            >
+                                ↷
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         DIGITAL NOTEBOOK
+                    ================================================= -->
+
+                    <div
+                        class="note-rich-editor"
+                        id="noteContent"
+                        contenteditable="true"
+                        spellcheck="true"
+                        data-placeholder="Начни писать свой конспект..."
+                    ></div>
+
+
+                    <!-- FOOTER -->
+
+                    <div class="editor-footer">
+
+                        <div
+                            class="editor-date"
+                            id="editorDate"
+                        >
+                            —
+                        </div>
+
+                        <div
+                            class="editor-word-count"
+                            id="wordCount"
+                        >
+                            0 слов
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================================
+     NEW NOTE MODAL
+========================================================= -->
+
+<div
+    class="notes-modal"
+    id="newNoteModal"
+    hidden
+>
+
+    <div
+        class="notes-modal-overlay"
+        id="modalOverlay"
+    ></div>
+
+
+    <div class="notes-modal-content">
+
+        <div class="notes-modal-header">
+
+            <div>
+
+                <div class="modal-label">
+                    НОВЫЙ КОНСПЕКТ
+                </div>
+
+                <h2>
+                    Создать конспект
+                </h2>
+
+            </div>
+
+
+            <button
+                class="modal-close"
+                id="closeModalBtn"
+                type="button"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="modal-form">
+
+            <label>
+                Предмет
+
+                <select id="newNoteSubject">
+
+                    <option value="mathematics">
+                        📐 Математика
+                    </option>
+
+                    <option value="informatics">
+                        💻 Информатика
+                    </option>
+
+                    <option value="english">
+                        🇬🇧 English
+                    </option>
+
+                    <option value="history">
+                        🇰🇿 История Казахстана
+                    </option>
+
+                    <option value="aet">
+                        🎯 AET
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <label>
+                Название
+
+                <input
+                    id="newNoteTitle"
+                    type="text"
+                    placeholder="Например: Квадратные уравнения"
+                    maxlength="200"
+                    autocomplete="off"
+                >
+
+            </label>
+
+
+            <label>
+                Теги
+
+                <input
+                    id="newNoteTags"
+                    type="text"
+                    placeholder="алгебра, ЕНТ, формулы"
+                    autocomplete="off"
+                >
+
+                <small>
+                    Разделяй теги запятыми
+                </small>
+
+            </label>
+
+
+            <div class="modal-buttons">
+
+                <button
+                    class="modal-cancel"
+                    id="cancelModalBtn"
+                    type="button"
+                >
+                    Отмена
+                </button>
+
+                <button
+                    class="modal-create"
+                    id="createNoteBtn"
+                    type="button"
+                >
+                    Создать
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    class="notes-toast"
+    id="notesToast"
+></div>
+
+
+<script src="notes.js"></script>
+
+</body>
+</html>

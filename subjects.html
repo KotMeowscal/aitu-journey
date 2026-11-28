@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Предметы — AITU Journey</title>
+
+    <!-- ОСНОВНОЙ ДИЗАЙН САЙТА -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- СТИЛИ ТОЛЬКО ЭТОЙ СТРАНИЦЫ -->
+    <link rel="stylesheet" href="subjects.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">A</div>
+
+            <div>
+                <div class="logo-title">AITU</div>
+                <div class="logo-subtitle">JOURNEY</div>
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <a href="index.html" class="nav-item">
+                <span class="nav-icon">⌂</span>
+                <span>Главная</span>
+            </a>
+
+            <a href="preparation.html" class="nav-item">
+                <span class="nav-icon">◫</span>
+                <span>Подготовка</span>
+            </a>
+
+            <a href="subjects.html" class="nav-item active">
+                <span class="nav-icon">✓</span>
+                <span>Предметы</span>
+            </a>
+
+            <a href="notes.html" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span>Конспекты</span>
+            </a>
+
+            <a href="tests.html" class="nav-item">
+                <span class="nav-icon">▣</span>
+                <span>Практика</span>
+            </a>
+
+            <a href="aet.html" class="nav-item">
+                <span class="nav-icon">↗</span>
+                <span>AET</span>
+            </a>
+
+            <a href="schedule.html" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span>Расписание</span>
+            </a>
+
+            <a href="analytics.html" class="nav-item">
+                <span class="nav-icon">↗</span>
+                <span>Аналитика</span>
+            </a>
+
+            <a href="goals.html" class="nav-item">
+                <span class="nav-icon">◎</span>
+                <span>Цели</span>
+            </a>
+
+            <a href="achievements.html" class="nav-item">
+                <span class="nav-icon">★</span>
+                <span>Достижения</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon">⚙</span>
+                <span>Настройки</span>
+            </a>
+
+            <div class="sidebar-version">
+                AITU Journey v1.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="page-label">
+                    ПОДГОТОВКА
+                </div>
+
+                <h1>
+                    Предметы
+                </h1>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="date-box">
+
+                    <span class="date-icon">◷</span>
+
+                    <span id="currentDate">
+                        5 сентября 2026
+                    </span>
+
+                </div>
+
+
+                <div class="profile">
+
+                    <div class="avatar">
+                        Н
+                    </div>
+
+                    <div class="profile-info">
+
+                        <strong>
+                            Никита
+                        </strong>
+
+                        <span>
+                            Уровень 1
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             PAGE CONTENT
+        ========================== -->
+
+        <div class="subjects-page">
+
+
+            <!-- PAGE HEADER -->
+
+            <section class="subjects-header">
+
+                <div>
+
+                    <div class="subjects-eyebrow">
+                        ТВОЯ ПОДГОТОВКА
+                    </div>
+
+                    <h2>
+                        Предметы
+                    </h2>
+
+                    <p>
+                        Здесь собрана вся твоя подготовка по основным направлениям.
+                        Следи за прогрессом, временем и количеством выполненных задач.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="subjects-add-button"
+                    id="addSessionButton"
+                >
+                    <span>+</span>
+                    Записать занятие
+                </button>
+
+            </section>
+
+
+            <!-- =========================
+                 QUICK STATS
+            ========================== -->
+
+            <section class="subjects-stats">
+
+                <div class="subjects-stat-card">
+
+                    <div class="subjects-stat-icon purple">
+                        ◈
+                    </div>
+
+                    <div>
+                        <span>
+                            ВСЕГО ВРЕМЕНИ
+                        </span>
+
+                        <strong id="totalStudyTime">
+                            0 мин
+                        </strong>
+
+                        <small>
+                            вся подготовка
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="subjects-stat-card">
+
+                    <div class="subjects-stat-icon blue">
+                        ✓
+                    </div>
+
+                    <div>
+                        <span>
+                            ВЫПОЛНЕНО
+                        </span>
+
+                        <strong id="totalTasks">
+                            0
+                        </strong>
+
+                        <small>
+                            задач
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="subjects-stat-card">
+
+                    <div class="subjects-stat-icon orange">
+                        ◷
+                    </div>
+
+                    <div>
+                        <span>
+                            СЕГОДНЯ
+                        </span>
+
+                        <strong id="todayStudyTime">
+                            0 мин
+                        </strong>
+
+                        <small>
+                            время занятий
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="subjects-stat-card">
+
+                    <div class="subjects-stat-icon green">
+                        ★
+                    </div>
+
+                    <div>
+                        <span>
+                            АКТИВНЫХ ДНЕЙ
+                        </span>
+
+                        <strong id="activeDays">
+                            0
+                        </strong>
+
+                        <small>
+                            дней подготовки
+                        </small>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 MAIN SUBJECTS
+            ========================== -->
+
+            <section class="subjects-section">
+
+                <div class="subjects-section-header">
+
+                    <div>
+
+                        <span>
+                            ОСНОВНЫЕ ПРЕДМЕТЫ
+                        </span>
+
+                        <h3>
+                            Твои направления
+                        </h3>
+
+                    </div>
+
+                    <div class="subjects-section-note">
+                        4 предмета
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="subjects-grid"
+                    id="subjectsGrid"
+                >
+                    <!-- JS -->
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 PRIORITIES
+            ========================== -->
+
+            <section class="subjects-bottom-grid">
+
+
+                <div class="subjects-panel">
+
+                    <div class="subjects-panel-header">
+
+                        <div>
+
+                            <span>
+                                АНАЛИТИКА
+                            </span>
+
+                            <h3>
+                                На что обратить внимание
+                            </h3>
+
+                        </div>
+
+                        <span class="subjects-warning">
+                            ⚠
+                        </span>
+
+                    </div>
+
+
+                    <div id="priorityList">
+                        <!-- JS -->
+                    </div>
+
+                </div>
+
+
+                <div class="subjects-panel">
+
+                    <div class="subjects-panel-header">
+
+                        <div>
+
+                            <span>
+                                АКТИВНОСТЬ
+                            </span>
+
+                            <h3>
+                                Последние занятия
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="activity-list"
+                        id="activityList"
+                    >
+                        <!-- JS -->
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 FOCUS
+            ========================== -->
+
+            <section class="subjects-focus">
+
+                <div class="subjects-focus-icon">
+                    🎯
+                </div>
+
+                <div>
+
+                    <span>
+                        ГЛАВНЫЙ ФОКУС
+                    </span>
+
+                    <strong>
+                        English + История Казахстана
+                    </strong>
+
+                    <p>
+                        Эти два направления сейчас требуют больше всего внимания.
+                        Алгебру и информатику поддерживай регулярной практикой.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <footer class="subjects-footer">
+                AITU Journey · Твой путь к AITU начинается сегодня.
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =========================
+     ADD SESSION MODAL
+========================== -->
+
+<div
+    class="subjects-modal"
+    id="sessionModal"
+>
+
+    <div class="subjects-modal-window">
+
+        <div class="subjects-modal-header">
+
+            <div>
+
+                <span>
+                    НОВОЕ ЗАНЯТИЕ
+                </span>
+
+                <h3>
+                    Записать занятие
+                </h3>
+
+            </div>
+
+            <button
+                type="button"
+                id="closeSessionModal"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="sessionForm">
+
+
+            <div class="subjects-form-group">
+
+                <label for="sessionSubject">
+                    Предмет
+                </label>
+
+                <select
+                    id="sessionSubject"
+                    required
+                >
+
+                    <option value="english">
+                        English
+                    </option>
+
+                    <option value="history">
+                        История Казахстана
+                    </option>
+
+                    <option value="algebra">
+                        Алгебра
+                    </option>
+
+                    <option value="informatics">
+                        Информатика
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="subjects-form-group">
+
+                <label for="sessionTitle">
+                    Что изучал
+                </label>
+
+                <input
+                    type="text"
+                    id="sessionTitle"
+                    placeholder="Например: Past Simple"
+                    required
+                >
+
+            </div>
+
+
+            <div class="subjects-form-row">
+
+                <div class="subjects-form-group">
+
+                    <label for="sessionMinutes">
+                        Время, минут
+                    </label>
+
+                    <input
+                        type="number"
+                        id="sessionMinutes"
+                        min="5"
+                        value="30"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="subjects-form-group">
+
+                    <label for="sessionDate">
+                        Дата
+                    </label>
+
+                    <input
+                        type="date"
+                        id="sessionDate"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="subjects-submit"
+            >
+                Сохранить занятие
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="data.js"></script>
+<script src="subjects.js"></script>
+
+</body>
+</html>

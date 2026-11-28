@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Подготовка — AITU Journey</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="preparation.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                A
+            </div>
+
+            <div>
+                <div class="logo-title">
+                    AITU
+                </div>
+
+                <div class="logo-subtitle">
+                    JOURNEY
+                </div>
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <a href="index.html" class="nav-item">
+                <span class="nav-icon">⌂</span>
+                <span>Главная</span>
+            </a>
+
+            <a href="preparation.html" class="nav-item active">
+                <span class="nav-icon">◫</span>
+                <span>Подготовка</span>
+            </a>
+
+            <a href="subjects.html" class="nav-item">
+                <span class="nav-icon">✓</span>
+                <span>Предметы</span>
+            </a>
+
+            <a href="notes.html" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span>Конспекты</span>
+            </a>
+
+            <a href="tests.html" class="nav-item">
+                <span class="nav-icon">▣</span>
+                <span>Практика</span>
+            </a>
+
+            <a href="aet.html" class="nav-item">
+                <span class="nav-icon">↗</span>
+                <span>AET</span>
+            </a>
+
+            <a href="schedule.html" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span>Расписание</span>
+            </a>
+
+            <a href="analytics.html" class="nav-item">
+                <span class="nav-icon">↗</span>
+                <span>Аналитика</span>
+            </a>
+
+            <a href="goals.html" class="nav-item">
+                <span class="nav-icon">◎</span>
+                <span>Цели</span>
+            </a>
+
+            <a href="achievements.html" class="nav-item">
+                <span class="nav-icon">★</span>
+                <span>Достижения</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon">⚙</span>
+                <span>Настройки</span>
+            </a>
+
+            <div class="sidebar-version">
+                AITU Journey v1.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="page-label">
+                    ПОДГОТОВКА
+                </div>
+
+                <h1>
+                    План подготовки
+                </h1>
+
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="date-box">
+
+                    <span class="date-icon">
+                        ◷
+                    </span>
+
+                    <span id="currentDate">
+                        —
+                    </span>
+
+                </div>
+
+
+                <div class="profile">
+
+                    <div class="avatar">
+                        Н
+                    </div>
+
+                    <div class="profile-info">
+
+                        <strong>
+                            Никита
+                        </strong>
+
+                        <span>
+                            Уровень 1
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             PAGE
+        ====================================================== -->
+
+        <div class="preparation-page">
+
+
+            <!-- INTRO -->
+
+            <section class="prep-intro">
+
+                <div>
+
+                    <div class="prep-label">
+                        ТВОЙ ПЛАН
+                    </div>
+
+                    <h2>
+                        Подготовка
+                    </h2>
+
+                    <p>
+                        Управляй подготовкой к ЕНТ, AET и поступлению
+                        в AITU. Следи за задачами и не теряй темп.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="prep-add-task-button"
+                    id="addTaskButton"
+                >
+
+                    <span class="prep-add-icon">
+                        +
+                    </span>
+
+                    <span>
+                        Добавить задачу
+                    </span>
+
+                </button>
+
+            </section>
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================== -->
+
+            <section class="prep-summary">
+
+
+                <div class="prep-stat">
+
+                    <div class="prep-stat-icon blue">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <span>
+                            СЕГОДНЯ
+                        </span>
+
+                        <strong id="todayProgress">
+                            0 / 0
+                        </strong>
+
+                        <small id="todayProgressText">
+                            задач выполнено
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="prep-stat">
+
+                    <div class="prep-stat-icon purple">
+                        ◷
+                    </div>
+
+                    <div>
+
+                        <span>
+                            СЕГОДНЯ
+                        </span>
+
+                        <strong>
+                            <span id="todayMinutes">
+                                0
+                            </span>
+                            мин
+                        </strong>
+
+                        <small>
+                            время подготовки
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="prep-stat">
+
+                    <div class="prep-stat-icon orange">
+                        ▦
+                    </div>
+
+                    <div>
+
+                        <span>
+                            НЕДЕЛЯ
+                        </span>
+
+                        <strong>
+                            <span id="weekMinutes">
+                                0
+                            </span>
+                            мин
+                        </strong>
+
+                        <small>
+                            время подготовки
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="prep-stat">
+
+                    <div class="prep-stat-icon green">
+                        🔥
+                    </div>
+
+                    <div>
+
+                        <span>
+                            СЕРИЯ
+                        </span>
+
+                        <strong>
+                            <span id="streak">
+                                0
+                            </span>
+                            дней
+                        </strong>
+
+                        <small>
+                            текущая серия
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 CALENDAR
+            ================================================== -->
+
+            <section class="prep-panel">
+
+                <div class="prep-panel-header">
+
+                    <div>
+
+                        <div class="prep-section-label">
+                            КАЛЕНДАРЬ
+                        </div>
+
+                        <h3>
+                            Эта неделя
+                        </h3>
+
+                    </div>
+
+
+                    <div class="week-controls">
+
+                        <button
+                            type="button"
+                            id="previousWeek"
+                            aria-label="Предыдущая неделя"
+                        >
+                            ←
+                        </button>
+
+                        <button
+                            type="button"
+                            id="nextWeek"
+                            aria-label="Следующая неделя"
+                        >
+                            →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="week-calendar"
+                    id="weekCalendar"
+                ></div>
+
+            </section>
+
+
+            <!-- =================================================
+                 MAIN GRID
+            ================================================== -->
+
+            <div class="prep-grid">
+
+
+                <!-- TODAY -->
+
+                <section class="prep-panel">
+
+                    <div class="prep-panel-header">
+
+                        <div>
+
+                            <div class="prep-section-label">
+                                ПЛАН НА ДЕНЬ
+                            </div>
+
+                            <h3>
+                                Сегодня
+                            </h3>
+
+                        </div>
+
+
+                        <strong
+                            class="day-percent"
+                            id="dayProgressPercent"
+                        >
+                            0%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="prep-progress">
+
+                        <div
+                            class="prep-progress-fill"
+                            id="dayProgressBar"
+                        ></div>
+
+                    </div>
+
+
+                    <div
+                        class="prep-task-list"
+                        id="taskList"
+                    ></div>
+
+                </section>
+
+
+                <!-- PRIORITIES -->
+
+                <section class="prep-panel">
+
+                    <div class="prep-panel-header">
+
+                        <div>
+
+                            <div class="prep-section-label">
+                                ФОКУС
+                            </div>
+
+                            <h3>
+                                Приоритеты
+                            </h3>
+
+                        </div>
+
+                        <span class="prep-warning">
+                            ⚠
+                        </span>
+
+                    </div>
+
+
+                    <div class="prep-priorities">
+
+                        <div class="prep-priority">
+
+                            <div class="priority-number">
+                                01
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    English
+                                </strong>
+
+                                <span>
+                                    Главная зона роста
+                                </span>
+
+                            </div>
+
+                            <b>
+                                39%
+                            </b>
+
+                        </div>
+
+
+                        <div class="prep-priority">
+
+                            <div class="priority-number">
+                                02
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    История Казахстана
+                                </strong>
+
+                                <span>
+                                    Системно изучать темы
+                                </span>
+
+                            </div>
+
+                            <b>
+                                68%
+                            </b>
+
+                        </div>
+
+
+                        <div class="prep-priority">
+
+                            <div class="priority-number">
+                                03
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    AET
+                                </strong>
+
+                                <span>
+                                    Начать регулярную практику
+                                </span>
+
+                            </div>
+
+                            <b>
+                                21%
+                            </b>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="prep-focus-box">
+
+                        <span>
+                            ГЛАВНЫЙ ФОКУС
+                        </span>
+
+                        <strong>
+                            English
+                        </strong>
+
+                        <p>
+                            Уделяй английскому минимум
+                            45–60 минут каждый день.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- =================================================
+                 SUBJECTS
+            ================================================== -->
+
+            <section class="prep-panel">
+
+                <div class="prep-panel-header">
+
+                    <div>
+
+                        <div class="prep-section-label">
+                            ПРОГРЕСС
+                        </div>
+
+                        <h3>
+                            Предметы
+                        </h3>
+
+                    </div>
+
+
+                    <a
+                        href="subjects.html"
+                        class="prep-link"
+                    >
+                        Все предметы →
+                    </a>
+
+                </div>
+
+
+                <div
+                    class="prep-subjects"
+                    id="subjectsGrid"
+                ></div>
+
+            </section>
+
+
+            <!-- =================================================
+                 WEEKLY GOAL
+            ================================================== -->
+
+            <section class="prep-goal">
+
+                <div>
+
+                    <div class="prep-section-label">
+                        ЦЕЛЬ НЕДЕЛИ
+                    </div>
+
+                    <h3>
+                        7 часов подготовки
+                    </h3>
+
+                    <p>
+                        Лучше заниматься регулярно,
+                        чем пытаться наверстать всё за один день.
+                    </p>
+
+                </div>
+
+
+                <div class="prep-goal-right">
+
+                    <div class="prep-goal-number">
+
+                        <strong id="weeklyGoalCurrent">
+                            0
+                        </strong>
+
+                        <span>
+                            / 420 мин
+                        </span>
+
+                    </div>
+
+
+                    <div class="prep-goal-progress">
+
+                        <div
+                            id="weeklyGoalBar"
+                        ></div>
+
+                    </div>
+
+
+                    <small>
+                        прогресс этой недели
+                    </small>
+
+                </div>
+
+            </section>
+
+
+            <footer class="prep-footer">
+                AITU Journey · Твой путь к AITU начинается сегодня.
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================================
+     ADD TASK MODAL
+========================================================== -->
+
+<div
+    class="modal-overlay"
+    id="taskModal"
+    aria-hidden="true"
+>
+
+    <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="taskModalTitle"
+    >
+
+        <div class="modal-header">
+
+            <div class="prep-modal-title-wrap">
+
+                <div class="prep-modal-icon">
+                    +
+                </div>
+
+                <div>
+
+                    <div class="section-label">
+                        НОВАЯ ЗАДАЧА
+                    </div>
+
+                    <h2 id="taskModalTitle">
+                        Добавить задачу
+                    </h2>
+
+                    <p class="prep-modal-subtitle">
+                        Добавь задачу в свой план подготовки.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="modal-close"
+                id="closeModal"
+                aria-label="Закрыть"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="taskForm">
+
+            <div class="form-group">
+
+                <label for="taskSubject">
+                    Предмет
+                </label>
+
+                <select
+                    id="taskSubject"
+                    required
+                >
+
+                    <option value="history">
+                        История Казахстана
+                    </option>
+
+                    <option value="algebra">
+                        Алгебра
+                    </option>
+
+                    <option value="informatics">
+                        Информатика
+                    </option>
+
+                    <option value="english">
+                        English
+                    </option>
+
+                    <option value="aet">
+                        AET
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="taskTitle">
+                    Задача
+                </label>
+
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Например: Повторить даты Казахского ханства"
+                    maxlength="120"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="taskMinutes">
+                        Время, мин
+                    </label>
+
+                    <input
+                        type="number"
+                        id="taskMinutes"
+                        min="5"
+                        max="600"
+                        placeholder="30"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="taskDate">
+                        Дата
+                    </label>
+
+                    <input
+                        type="date"
+                        id="taskDate"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="form-error"
+                id="taskFormError"
+                role="alert"
+            ></div>
+
+
+            <button
+                type="submit"
+                class="prep-modal-submit"
+            >
+                Добавить задачу
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="data.js"></script>
+<script src="preparation.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const button = document.getElementById("addTaskButton");
+    const modal = document.getElementById("taskModal");
+    const close = document.getElementById("closeModal");
+
+    console.log("TEST Подготовка:", {
+        button: button,
+        modal: modal,
+        close: close
+    });
+
+    if (!button || !modal) {
+        console.error("TEST: кнопка или окно не найдены");
+        return;
+    }
+
+    button.onclick = function () {
+        console.log("TEST: кнопка нажата");
+
+        modal.style.display = "flex";
+        modal.style.position = "fixed";
+        modal.style.inset = "0";
+        modal.style.zIndex = "99999";
+        modal.style.alignItems = "center";
+        modal.style.justifyContent = "center";
+        modal.style.background = "rgba(0,0,0,0.5)";
+    };
+
+    if (close) {
+        close.onclick = function () {
+            modal.style.display = "none";
+        };
+    }
+
+    modal.onclick = function (event) {
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    };
+
+});
+</script>
+
+</body>
+</html>

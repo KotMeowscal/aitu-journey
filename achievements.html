@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Достижения — AITU Journey</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="achievements.css">
+</head>
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">A</div>
+        <div class="logo-text">
+            <strong>AITU</strong>
+            <span>Journey</span>
+        </div>
+    </div>
+
+    <nav class="navigation">
+
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Главная</span>
+        </a>
+
+        <a href="preparation.html" class="nav-item">
+            <span class="nav-icon">◫</span>
+            <span>Подготовка</span>
+        </a>
+
+        <a href="subjects.html" class="nav-item">
+            <span class="nav-icon">✓</span>
+            <span>Предметы</span>
+        </a>
+
+        <a href="notes.html" class="nav-item">
+            <span class="nav-icon">▤</span>
+            <span>Конспекты</span>
+        </a>
+
+        <a href="tests.html" class="nav-item">
+            <span class="nav-icon">▣</span>
+            <span>Практика</span>
+        </a>
+
+        <a href="aet.html" class="nav-item">
+                <span class="nav-icon">↗</span>
+                <span>AET</span>
+        </a>
+
+        <a href="schedule.html" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span>Расписание</span>
+        </a>
+
+        <a href="analytics.html" class="nav-item">
+            <span class="nav-icon">↗</span>
+            <span>Аналитика</span>
+        </a>
+
+        <a href="goals.html" class="nav-item">
+            <span class="nav-icon">◎</span>
+            <span>Цели</span>
+        </a>
+
+        <a href="achievements.html" class="nav-item active">
+            <span class="nav-icon">★</span>
+            <span>Достижения</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a href="settings.html" class="nav-item">
+            <span class="nav-icon">⚙</span>
+            <span>Настройки</span>
+        </a>
+
+        <div class="sidebar-version">
+            AITU Journey v1.0
+        </div>
+    </div>
+
+</aside>
+
+
+<main class="main achievements-page">
+
+    <header class="topbar">
+
+        <div>
+            <div class="page-label">ДОСТИЖЕНИЯ</div>
+            <h1>Твои результаты</h1>
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="date-box">
+                <span>Сегодня</span>
+                <strong id="todayDate">—</strong>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">Н</div>
+                <div>
+                    <strong>Никита</strong>
+                    <span>9 класс</span>
+                </div>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <section class="achievement-hero">
+
+        <div class="achievement-hero-content">
+
+            <div class="achievement-hero-icon">★</div>
+
+            <div>
+                <div class="hero-label">ТВОЙ ПУТЬ К AITU</div>
+                <h2>Каждый результат начинается<br>с маленького шага.</h2>
+                <p>
+                    Здесь сохраняются достижения, которые ты получаешь
+                    во время подготовки к ЕНТ и AET.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="achievement-hero-score">
+            <span>Получено</span>
+            <strong id="earnedCount">0</strong>
+            <small>из <span id="totalCount">0</span></small>
+        </div>
+
+    </section>
+
+
+    <section class="stats-grid achievement-stats">
+
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <span class="stat-title">Получено</span>
+                <span class="stat-icon purple">★</span>
+            </div>
+            <strong id="statEarned">0</strong>
+            <span class="stat-description">достижений</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <span class="stat-title">Текущая серия</span>
+                <span class="stat-icon orange">🔥</span>
+            </div>
+            <strong id="statStreak">0</strong>
+            <span class="stat-description">дней подряд</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <span class="stat-title">Лучший результат</span>
+                <span class="stat-icon green">✓</span>
+            </div>
+            <strong id="statEnt">—</strong>
+            <span class="stat-description">максимальный ЕНТ</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-top">
+                <span class="stat-title">Время подготовки</span>
+                <span class="stat-icon blue">◷</span>
+            </div>
+            <strong id="statHours">0</strong>
+            <span class="stat-description">часов</span>
+        </div>
+
+    </section>
+
+
+    <div class="content-grid achievements-content">
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <span class="section-label">КОЛЛЕКЦИЯ</span>
+                    <h2>Все достижения</h2>
+                </div>
+
+                <div class="achievement-filter">
+                    <button class="achievement-filter-btn active" data-filter="all">
+                        Все
+                    </button>
+                    <button class="achievement-filter-btn" data-filter="earned">
+                        Полученные
+                    </button>
+                    <button class="achievement-filter-btn" data-filter="progress">
+                        В процессе
+                    </button>
+                </div>
+            </div>
+
+            <div id="achievementsGrid" class="achievements-grid"></div>
+
+        </section>
+
+
+        <aside class="achievements-side">
+
+            <section class="panel next-achievement">
+
+                <div class="section-label">СЛЕДУЮЩАЯ ЦЕЛЬ</div>
+
+                <div id="nextAchievementIcon" class="next-achievement-icon">
+                    ★
+                </div>
+
+                <h3 id="nextAchievementTitle">
+                    —
+                </h3>
+
+                <p id="nextAchievementDescription">
+                    —
+                </p>
+
+                <div class="next-progress">
+                    <div class="next-progress-top">
+                        <span>Прогресс</span>
+                        <strong id="nextAchievementProgress">0%</strong>
+                    </div>
+
+                    <div class="progress-line">
+                        <div
+                            id="nextAchievementFill"
+                            class="progress-fill"
+                            style="width: 0%">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="nextAchievementValue" class="next-achievement-value">
+                    —
+                </div>
+
+            </section>
+
+
+            <section class="panel achievement-message">
+
+                <div class="section-label">ПОМНИ</div>
+
+                <div class="message-icon">✦</div>
+
+                <p>
+                    Не сравнивай себя с другими.
+                    Сравнивай себя с собой вчерашним.
+                </p>
+
+                <span>
+                    Маленький прогресс каждый день
+                    превращается в большой результат.
+                </span>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+
+    <footer>
+        <span>AITU Journey</span>
+        <span>Подготовка к AITU · ЕНТ · AET</span>
+    </footer>
+
+</main>
+
+
+<script src="achievements.js"></script>
+
+</body>
+</html>

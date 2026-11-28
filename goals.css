@@ -1,0 +1,909 @@
+/* =========================================================
+   AITU JOURNEY — GOALS PAGE
+   Работает поверх общего style.css
+   ========================================================= */
+
+/* =========================================================
+   TOPBAR
+   ========================================================= */
+
+.page-label {
+    color: var(--primary);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.25px;
+    text-transform: uppercase;
+}
+
+.date-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.date-icon {
+    color: var(--primary);
+    font-size: 13px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: var(--primary-soft);
+    color: var(--primary);
+
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.profile-info strong {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.profile-info span {
+    display: block;
+
+    margin-top: 2px;
+
+    color: var(--muted);
+
+    font-size: 8px;
+}
+
+/* =========================================================
+   MAIN HERO
+   ========================================================= */
+
+.goals-hero {
+    min-height: 148px;
+
+    margin-top: 0;
+    margin-bottom: 18px;
+
+    padding: 28px 31px;
+
+    background:
+        radial-gradient(
+            circle at 88% 85%,
+            rgba(115, 87, 245, .18),
+            transparent 28%
+        ),
+        linear-gradient(
+            135deg,
+            #181a29 0%,
+            #252640 100%
+        );
+}
+
+.goals-hero .hero-content {
+    max-width: 570px;
+}
+
+.goals-hero .hero-label {
+    color: #9c8cff;
+}
+
+.goals-hero h2 {
+    margin: 10px 0 9px;
+
+    font-size: 27px;
+    line-height: 1.08;
+}
+
+.goals-hero p {
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.hero-progress {
+    position: relative;
+    z-index: 2;
+
+    width: 280px;
+    flex: 0 0 280px;
+}
+
+.hero-progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-bottom: 8px;
+}
+
+.hero-progress-header span {
+    color: #aeb2c2;
+
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.hero-progress-header strong {
+    color: #fff;
+
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.progress-large {
+    width: 100%;
+    height: 9px;
+
+    overflow: hidden;
+
+    border-radius: 99px;
+
+    background: rgba(255, 255, 255, .11);
+}
+
+.progress-large-fill {
+    width: 0;
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        #a18fff
+    );
+
+    transition: width .4s ease;
+}
+
+.hero-bottom {
+    margin-top: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.hero-bottom span {
+    color: #888d9f;
+
+    font-size: 8px;
+}
+
+.hero-bottom strong {
+    color: #d8d9e3;
+
+    font-weight: 700;
+}
+
+/* =========================================================
+   GOAL STATS
+   ========================================================= */
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 13px;
+
+    margin-bottom: 18px;
+}
+
+.stat-card {
+    min-height: 84px;
+
+    padding: 15px 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    box-shadow: var(--shadow);
+}
+
+.stat-icon {
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.stat-icon.blue {
+    background: #edf4ff;
+    color: #4d8df7;
+}
+
+.stat-icon.purple {
+    background: #eeeaff;
+    color: var(--primary);
+}
+
+.stat-icon.orange {
+    background: #fff5e8;
+    color: #e5a14b;
+}
+
+.stat-icon.green {
+    background: #eaf8f1;
+    color: var(--green);
+}
+
+.stat-content {
+    min-width: 0;
+}
+
+.stat-content > span {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--muted);
+
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.stat-content strong {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.1;
+}
+
+.stat-content small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--muted);
+
+    font-size: 8px;
+}
+
+/* =========================================================
+   GENERIC GOALS PANEL
+   ========================================================= */
+
+.panel {
+    min-width: 0;
+
+    padding: 21px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.panel-label {
+    color: var(--primary);
+
+    font-size: 8px;
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.panel-header h3 {
+    margin: 5px 0 0;
+
+    color: var(--text);
+
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+/* =========================================================
+   GOALS LIST
+   ========================================================= */
+
+.goals-panel {
+    margin-bottom: 18px;
+}
+
+.goals-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.goal-item {
+    min-width: 0;
+
+    padding: 15px 0;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    border-bottom: 1px solid #eeeeF3;
+}
+
+.goal-item:first-child {
+    padding-top: 3px;
+}
+
+.goal-item:last-child {
+    padding-bottom: 2px;
+    border-bottom: 0;
+}
+
+.goal-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.goal-icon.blue {
+    background: #edf4ff;
+    color: #4d8df7;
+}
+
+.goal-icon.purple {
+    background: #f0ebff;
+    color: var(--primary);
+}
+
+.goal-icon.red {
+    background: #fff0ef;
+    color: #e36c6c;
+}
+
+.goal-icon.orange {
+    background: #fff5e7;
+    color: #e5a14b;
+}
+
+.goal-icon.green {
+    background: #eaf8f1;
+    color: #35b77a;
+}
+
+.goal-main {
+    min-width: 0;
+    flex: 1;
+}
+
+.goal-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.goal-top > div {
+    min-width: 0;
+}
+
+.goal-top > div > strong {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.goal-top > div > span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--muted);
+
+    font-size: 8px;
+}
+
+.goal-percent {
+    color: var(--primary);
+
+    font-size: 10px;
+    font-weight: 750;
+
+    white-space: nowrap;
+}
+
+.goal-main .progress-line {
+    width: 100%;
+    height: 6px;
+
+    margin-top: 10px;
+
+    overflow: hidden;
+
+    border-radius: 99px;
+
+    background: #eeeef4;
+}
+
+.goal-main .progress-fill {
+    width: 0;
+    height: 100%;
+
+    border-radius: inherit;
+
+    transition: width .4s ease;
+}
+
+/* Colors for goal progress */
+
+.goal-ent-fill {
+    background: #4d8df7;
+}
+
+.goal-aet-fill {
+    background: var(--primary);
+}
+
+.goal-english-fill {
+    background: #e76aa7;
+}
+
+.goal-history-fill {
+    background: #e36c6c;
+}
+
+.goal-algebra-fill {
+    background: #e5a14b;
+}
+
+.goal-informatics-fill {
+    background: #35b77a;
+}
+
+.goal-bottom {
+    margin-top: 7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.goal-bottom span {
+    color: var(--muted);
+
+    font-size: 7px;
+}
+
+/* =========================================================
+   PRIORITIES
+   ========================================================= */
+
+.goals-content-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 18px;
+}
+
+.warning {
+    width: 29px;
+    height: 29px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 8px;
+
+    background: #fff5e7;
+    color: #e5a14b;
+
+    font-size: 12px;
+}
+
+/* =========================================================
+   PRIORITY LIST
+   ========================================================= */
+
+.priority-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.priority-item {
+    min-height: 53px;
+
+    padding: 10px 11px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: #fff;
+}
+
+.priority-number {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 8px;
+
+    background: var(--primary-soft);
+    color: var(--primary);
+
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.priority-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.priority-info strong {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.priority-info span {
+    display: block;
+
+    margin-top: 3px;
+
+    color: var(--muted);
+
+    font-size: 7px;
+    line-height: 1.4;
+}
+
+.priority-percent {
+    color: var(--primary);
+
+    font-size: 9px;
+    font-weight: 750;
+}
+
+/* Some possible JS-generated priority variants */
+
+.priority-item.weak {
+    border-color: #f0dddd;
+}
+
+.priority-item.strong {
+    border-color: #dcefe5;
+}
+
+.priority-item.strong .priority-number {
+    background: #eaf8f1;
+    color: var(--green);
+}
+
+/* =========================================================
+   TIMELINE
+   ========================================================= */
+
+.timeline {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    padding-left: 8px;
+}
+
+.timeline::before {
+    content: "";
+
+    position: absolute;
+
+    left: 20px;
+    top: 17px;
+    bottom: 17px;
+
+    width: 1px;
+
+    background: #e4e5ec;
+}
+
+.timeline-item {
+    position: relative;
+    z-index: 1;
+
+    min-height: 58px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.timeline-dot {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid #dfe0e8;
+    border-radius: 50%;
+
+    background: var(--surface);
+
+    color: #a1a4af;
+
+    font-size: 9px;
+    font-weight: 750;
+}
+
+.timeline-item.completed .timeline-dot {
+    border-color: #bde6d2;
+
+    background: #eaf8f1;
+    color: var(--green);
+}
+
+.timeline-item.active .timeline-dot {
+    border-color: var(--primary);
+
+    background: var(--primary);
+    color: #fff;
+
+    box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.timeline-item strong {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.timeline-item span {
+    display: block;
+
+    margin-top: 3px;
+
+    color: var(--muted);
+
+    font-size: 8px;
+}
+
+/* =========================================================
+   MOTIVATION
+   ========================================================= */
+
+.quote-panel {
+    min-height: 74px;
+
+    padding: 17px 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.quote-icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 10px;
+
+    background: var(--primary-soft);
+    color: var(--primary);
+
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.quote-panel strong {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.quote-panel span {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--muted);
+
+    font-size: 8px;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.goals-panel + .goals-content-grid {
+    margin-top: 0;
+}
+
+.main footer {
+    margin-top: 22px;
+
+    color: #a0a3ae;
+
+    font-size: 8px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .goals-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .goals-hero {
+        min-height: 170px;
+    }
+
+    .hero-progress {
+        width: 240px;
+        flex-basis: 240px;
+    }
+}
+
+@media (max-width: 900px) {
+    .goals-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-progress {
+        width: 100%;
+        flex-basis: auto;
+    }
+}
+
+@media (max-width: 650px) {
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-icon {
+        width: 35px;
+        height: 35px;
+        flex-basis: 35px;
+    }
+
+    .stat-content strong {
+        font-size: 15px;
+    }
+
+    .stat-content small {
+        display: none;
+    }
+
+    .goals-hero {
+        padding: 23px;
+    }
+
+    .goals-hero h2 {
+        font-size: 23px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .goal-bottom span:last-child {
+        display: none;
+    }
+
+    .quote-panel {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 430px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .goal-icon {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+
+    .goal-top > div > span {
+        font-size: 7px;
+    }
+
+    .goals-content-grid {
+        gap: 12px;
+    }
+
+    .quote-panel {
+        align-items: flex-start;
+    }
+}

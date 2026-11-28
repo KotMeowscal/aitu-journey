@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AITU Journey — Главная</title>
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        html {
+            visibility: hidden;
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">A</div>
+
+        <div>
+            <strong>AITU Journey</strong>
+            <span>Мой путь к AITU</span>
+        </div>
+    </div>
+
+    <nav class="navigation">
+
+        <a href="index.html" class="nav-item active">
+            <span class="nav-icon">⌂</span>
+            <span>Главная</span>
+        </a>
+
+        <a href="preparation.html" class="nav-item">
+            <span class="nav-icon">◫</span>
+            <span>Подготовка</span>
+        </a>
+
+        <a href="subjects.html" class="nav-item">
+            <span class="nav-icon">✓</span>
+            <span>Предметы</span>
+        </a>
+
+        <a href="notes.html" class="nav-item">
+            <span class="nav-icon">▤</span>
+            <span>Конспекты</span>
+        </a>
+
+        <a href="tests.html" class="nav-item">
+            <span class="nav-icon">▣</span>
+            <span>Практика</span>
+        </a>
+
+        <a href="aet.html" class="nav-item">
+            <span class="nav-icon">↗</span>
+            <span>AET</span>
+        </a>
+
+        <a href="schedule.html" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span>Расписание</span>
+        </a>
+
+        <a href="analytics.html" class="nav-item">
+            <span class="nav-icon">↗</span>
+            <span>Аналитика</span>
+        </a>
+
+        <a href="goals.html" class="nav-item">
+            <span class="nav-icon">◎</span>
+            <span>Цели</span>
+        </a>
+
+        <a href="achievements.html" class="nav-item">
+            <span class="nav-icon">★</span>
+            <span>Достижения</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="settings.html" class="nav-item">
+            <span class="nav-icon">⚙</span>
+            <span>Настройки</span>
+        </a>
+
+        <div class="sidebar-version">
+            AITU Journey v1.0
+        </div>
+
+    </div>
+
+</aside>
+
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div>
+            <h1>Добро пожаловать, Никита 👋</h1>
+
+            <p id="currentDate">
+                Сегодня
+            </p>
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="streak">
+                🔥
+                <span id="streak">0 дней</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                МОЙ ПУТЬ К AITU
+            </span>
+
+            <h2>
+                Каждый день приближает
+                <br>
+                меня к цели.
+            </h2>
+
+            <p>
+                Следи за подготовкой, закрывай задачи
+                и постепенно выходи на 105+ баллов.
+            </p>
+
+        </div>
+
+        <div class="hero-score">
+
+            <div class="score-circle">
+
+                <div class="score-circle-inner">
+
+                    <strong id="circleScore">
+                        0
+                    </strong>
+
+                    <span>
+                        / 140
+                    </span>
+
+                </div>
+
+            </div>
+
+            <small>
+                текущий результат ЕНТ
+            </small>
+
+        </div>
+
+    </section>
+
+
+    <!-- SUMMARY -->
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+
+            <span class="summary-icon">✓</span>
+
+            <div>
+                <span class="summary-label">
+                    Выполнено сегодня
+                </span>
+
+                <strong id="completedToday">
+                    0 / 0
+                </strong>
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <span class="summary-icon">◷</span>
+
+            <div>
+                <span class="summary-label">
+                    Учебное время
+                </span>
+
+                <strong id="studyTime">
+                    0 мин
+                </strong>
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <span class="summary-icon">★</span>
+
+            <div>
+                <span class="summary-label">
+                    Всего выполнено
+                </span>
+
+                <strong id="totalCompleted">
+                    0
+                </strong>
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <span class="summary-icon">◎</span>
+
+            <div>
+                <span class="summary-label">
+                    До цели 105+
+                </span>
+
+                <strong id="entDifference">
+                    Начни с первого пробника
+                </strong>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN GRID -->
+
+    <section class="dashboard-grid">
+
+
+        <!-- TODAY -->
+
+        <div class="dashboard-card today-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <span class="card-label">
+                        СЕГОДНЯ
+                    </span>
+
+                    <h3>
+                        План на сегодня
+                    </h3>
+
+                </div>
+
+                <button
+                    class="add-button"
+                    id="addTaskBtn"
+                    type="button"
+                >
+                    +
+                </button>
+
+            </div>
+
+
+            <div
+                class="tasks"
+                id="tasksContainer"
+            >
+
+                <div
+                    class="empty-tasks"
+                    id="emptyTasks"
+                >
+
+                    <span>
+                        ✓
+                    </span>
+
+                    <strong>
+                        На сегодня задач нет
+                    </strong>
+
+                    <small>
+                        Добавь первую задачу с помощью кнопки +
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="today-progress">
+
+                <div class="progress-info">
+
+                    <span>
+                        Прогресс дня
+                    </span>
+
+                    <strong id="overallProgressText">
+                        0%
+                    </strong>
+
+                </div>
+
+                <div class="progress-line">
+
+                    <div
+                        class="progress-fill"
+                        id="overallProgressBar"
+                        style="width:0%"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ENT -->
+
+        <div class="dashboard-card ent-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <span class="card-label">
+                        ЕНТ
+                    </span>
+
+                    <h3>
+                        Текущий результат
+                    </h3>
+
+                </div>
+
+                <span class="card-more">
+                    •••
+                </span>
+
+            </div>
+
+
+            <div class="ent-score">
+
+                <strong id="bigEntScore">
+                    0
+                </strong>
+
+                <span>
+                    / 140
+                </span>
+
+            </div>
+
+
+            <div class="ent-progress">
+
+                <div
+                    class="ent-progress-fill"
+                    id="scoreProgress"
+                    style="width:0%"
+                ></div>
+
+            </div>
+
+
+            <div class="ent-bottom">
+
+                <span>
+                    Цель
+                </span>
+
+                <strong>
+                    105+
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBJECT PROGRESS -->
+
+        <div class="dashboard-card subjects-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <span class="card-label">
+                        ПОДГОТОВКА
+                    </span>
+
+                    <h3>
+                        Прогресс по предметам
+                    </h3>
+
+                </div>
+
+                <a
+                    href="subjects.html"
+                    class="card-link"
+                >
+                    Подробнее →
+                </a>
+
+            </div>
+
+
+            <div class="subjects">
+
+
+                <div class="subject">
+
+                    <div class="subject-top">
+
+                        <div class="subject-name">
+
+                            <span class="subject-dot history-dot"></span>
+
+                            История Казахстана
+
+                        </div>
+
+                        <strong id="historyProgress">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="progress-line">
+
+                        <div
+                            class="progress-fill history-fill"
+                            id="historyBar"
+                            style="width:0%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="subject">
+
+                    <div class="subject-top">
+
+                        <div class="subject-name">
+
+                            <span class="subject-dot math-dot"></span>
+
+                            Алгебра
+
+                        </div>
+
+                        <strong id="algebraProgress">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="progress-line">
+
+                        <div
+                            class="progress-fill math-fill"
+                            id="algebraBar"
+                            style="width:0%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="subject">
+
+                    <div class="subject-top">
+
+                        <div class="subject-name">
+
+                            <span class="subject-dot informatics-dot"></span>
+
+                            Информатика
+
+                        </div>
+
+                        <strong id="informaticsProgress">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="progress-line">
+
+                        <div
+                            class="progress-fill informatics-fill"
+                            id="informaticsBar"
+                            style="width:0%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="subject">
+
+                    <div class="subject-top">
+
+                        <div class="subject-name">
+
+                            <span class="subject-dot english-dot"></span>
+
+                            English
+
+                        </div>
+
+                        <strong id="englishProgress">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="progress-line">
+
+                        <div
+                            class="progress-fill english-fill"
+                            id="englishBar"
+                            style="width:0%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="subject">
+
+                    <div class="subject-top">
+
+                        <div class="subject-name">
+
+                            <span class="subject-dot aet-dot"></span>
+
+                            AET
+
+                        </div>
+
+                        <strong id="aetProgress">
+                            0%
+                        </strong>
+
+                    </div>
+
+                    <div class="progress-line">
+
+                        <div
+                            class="progress-fill aet-fill"
+                            id="aetBar"
+                            style="width:0%"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+</main>
+
+
+<!-- ADD TASK MODAL -->
+
+<div
+    class="modal"
+    id="modal"
+>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+
+                <span class="card-label">
+                    НОВАЯ ЗАДАЧА
+                </span>
+
+                <h3>
+                    Добавить задачу
+                </h3>
+
+            </div>
+
+            <button
+                class="modal-close"
+                id="closeModal"
+                type="button"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <form id="taskForm">
+
+            <div class="form-group">
+
+                <label for="taskSubject">
+                    Предмет
+                </label>
+
+                <select id="taskSubject" required>
+
+                    <option value="English">
+                        English
+                    </option>
+
+                    <option value="История Казахстана">
+                        История Казахстана
+                    </option>
+
+                    <option value="Алгебра">
+                        Алгебра
+                    </option>
+
+                    <option value="Информатика">
+                        Информатика
+                    </option>
+
+                    <option value="AET">
+                        AET
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="taskTitle">
+                    Задача
+                </label>
+
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Например: выучить 20 слов"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="taskMinutes">
+                    Время, минут
+                </label>
+
+                <input
+                    type="number"
+                    id="taskMinutes"
+                    min="1"
+                    placeholder="30"
+                    required
+                >
+
+            </div>
+
+
+            <button
+                class="modal-submit"
+                type="submit"
+            >
+                Добавить задачу
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script src="auth-guard.js"></script>
+
+</body>
+</html>

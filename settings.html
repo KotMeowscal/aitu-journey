@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Настройки — AITU Journey</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="settings.css">
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">A</div>
+
+        <div class="logo-text">
+            <strong>AITU</strong>
+            <span>JOURNEY</span>
+        </div>
+    </div>
+
+    <nav class="navigation">
+
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Главная</span>
+        </a>
+
+        <a href="preparation.html" class="nav-item">
+            <span class="nav-icon">◫</span>
+            <span>Подготовка</span>
+        </a>
+
+        <a href="subjects.html" class="nav-item">
+            <span class="nav-icon">✓</span>
+            <span>Предметы</span>
+        </a>
+
+        <a href="notes.html" class="nav-item">
+            <span class="nav-icon">▤</span>
+            <span>Конспекты</span>
+        </a>
+
+        <a href="tests.html" class="nav-item">
+            <span class="nav-icon">▣</span>
+            <span>Практика</span>
+        </a>
+
+        <a href="aet.html" class="nav-item">
+            <span class="nav-icon">↗</span>
+            <span>AET</span>
+        </a>
+
+        <a href="schedule.html" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span>Расписание</span>
+            </a>
+
+        <a href="analytics.html" class="nav-item">
+            <span class="nav-icon">↗</span>
+            <span>Аналитика</span>
+        </a>
+
+        <a href="goals.html" class="nav-item">
+            <span class="nav-icon">◎</span>
+            <span>Цели</span>
+        </a>
+
+        <a href="achievements.html" class="nav-item">
+            <span class="nav-icon">★</span>
+            <span>Достижения</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <a href="settings.html" class="nav-item active">
+            <span class="nav-icon">⚙</span>
+            <span>Настройки</span>
+        </a>
+
+        <div class="sidebar-version">
+            AITU Journey v1.0
+        </div>
+
+    </div>
+
+</aside>
+
+
+<main class="main settings-page">
+
+    <header class="topbar">
+
+        <div>
+
+            <div class="page-label">
+                ЛИЧНАЯ СИСТЕМА ПОДГОТОВКИ
+            </div>
+
+            <h1>Настройки</h1>
+
+        </div>
+
+
+        <div class="topbar-right">
+
+            <div class="date-box">
+                <span class="date-icon">◷</span>
+                <span id="currentDate"></span>
+            </div>
+
+            <div class="profile">
+
+                <div class="avatar" id="topAvatar">
+                    Н
+                </div>
+
+                <div class="profile-info">
+
+                    <strong id="topName">
+                        Никита
+                    </strong>
+
+                    <span>
+                        Уровень 1
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <section class="settings-hero">
+
+        <div>
+
+            <div class="settings-eyebrow">
+                ПАРАМЕТРЫ СИСТЕМЫ
+            </div>
+
+            <h2>
+                Настройки AITU Journey
+            </h2>
+
+            <p>
+                Здесь можно изменить профиль, цели подготовки
+                и управлять сохранёнными данными.
+            </p>
+
+        </div>
+
+        <div class="settings-status" id="saveStatus">
+            Готово
+        </div>
+
+    </section>
+
+
+    <div class="settings-grid">
+
+
+        <!-- ПРОФИЛЬ -->
+
+        <section class="settings-card">
+
+            <div class="settings-card-head">
+
+                <div>
+
+                    <span class="settings-kicker">
+                        ПРОФИЛЬ
+                    </span>
+
+                    <h3>
+                        Основная информация
+                    </h3>
+
+                </div>
+
+                <span class="settings-card-icon">
+                    ◎
+                </span>
+
+            </div>
+
+
+            <div class="settings-form-grid">
+
+                <label class="settings-field">
+
+                    <span>
+                        Имя
+                    </span>
+
+                    <input
+                        type="text"
+                        id="nameInput"
+                        placeholder="Введите имя"
+                        maxlength="40"
+                    >
+
+                </label>
+
+
+                <label class="settings-field">
+
+                    <span>
+                        Класс
+                    </span>
+
+                    <select id="gradeInput">
+
+                        <option value="9">
+                            9 класс
+                        </option>
+
+                        <option value="10">
+                            10 класс
+                        </option>
+
+                        <option value="11">
+                            11 класс
+                        </option>
+
+                    </select>
+
+                </label>
+
+
+                <label class="settings-field">
+
+                    <span>
+                        Университет
+                    </span>
+
+                    <input
+                        type="text"
+                        id="universityInput"
+                        placeholder="AITU"
+                        maxlength="60"
+                    >
+
+                </label>
+
+
+                <label class="settings-field">
+
+                    <span>
+                        Направление
+                    </span>
+
+                    <input
+                        type="text"
+                        id="directionInput"
+                        placeholder="Cybersecurity"
+                        maxlength="80"
+                    >
+
+                </label>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="settings-primary"
+                id="saveProfileButton"
+            >
+                Сохранить профиль
+            </button>
+
+        </section>
+
+
+
+        <!-- ЦЕЛИ -->
+
+        <section class="settings-card">
+
+            <div class="settings-card-head">
+
+                <div>
+
+                    <span class="settings-kicker">
+                        ЦЕЛИ
+                    </span>
+
+                    <h3>
+                        Параметры подготовки
+                    </h3>
+
+                </div>
+
+                <span class="settings-card-icon">
+                    ◎
+                </span>
+
+            </div>
+
+
+            <div class="settings-form-grid">
+
+                <label class="settings-field">
+
+                    <span>
+                        Цель ЕНТ
+                    </span>
+
+                    <input
+                        type="number"
+                        id="entTargetInput"
+                        min="0"
+                        max="140"
+                    >
+
+                    <small>
+                        Желаемый результат.
+                    </small>
+
+                </label>
+
+
+                <label class="settings-field">
+
+                    <span>
+                        Минимум ЕНТ
+                    </span>
+
+                    <input
+                        type="number"
+                        id="entMinimumInput"
+                        min="0"
+                        max="140"
+                    >
+
+                    <small>
+                        Минимальный ориентир.
+                    </small>
+
+                </label>
+
+
+                <label class="settings-field">
+
+                    <span>
+                        Цель в неделю
+                    </span>
+
+                    <input
+                        type="number"
+                        id="weeklyMinutesInput"
+                        min="0"
+                    >
+
+                    <small>
+                        В минутах.
+                    </small>
+
+                </label>
+
+
+                <label class="settings-field">
+
+                    <span>
+                        Цель в день
+                    </span>
+
+                    <input
+                        type="number"
+                        id="dailyMinutesInput"
+                        min="0"
+                    >
+
+                    <small>
+                        В минутах.
+                    </small>
+
+                </label>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="settings-primary"
+                id="saveGoalsButton"
+            >
+                Сохранить цели
+            </button>
+
+        </section>
+
+
+
+        <!-- ДАННЫЕ -->
+
+        <section class="settings-card settings-card-wide">
+
+            <div class="settings-card-head">
+
+                <div>
+
+                    <span class="settings-kicker">
+                        ДАННЫЕ
+                    </span>
+
+                    <h3>
+                        Состояние системы
+                    </h3>
+
+                </div>
+
+                <span class="settings-card-icon">
+                    ▣
+                </span>
+
+            </div>
+
+
+            <div class="data-stats">
+
+                <div class="data-stat">
+                    <span>Активности</span>
+                    <strong id="activityCount">0</strong>
+                </div>
+
+                <div class="data-stat">
+                    <span>Задачи</span>
+                    <strong id="taskCount">0</strong>
+                </div>
+
+                <div class="data-stat">
+                    <span>Пробники</span>
+                    <strong id="testCount">0</strong>
+                </div>
+
+                <div class="data-stat">
+                    <span>Ошибки</span>
+                    <strong id="errorCount">0</strong>
+                </div>
+
+                <div class="data-stat">
+                    <span>Достижения</span>
+                    <strong id="achievementCount">0</strong>
+                </div>
+
+            </div>
+
+
+            <div class="settings-note">
+
+                Данные сохраняются локально в браузере.
+                Рекомендуется периодически делать резервную копию.
+
+            </div>
+
+
+            <div class="settings-actions">
+
+                <button
+                    type="button"
+                    class="settings-secondary"
+                    id="exportButton"
+                >
+                    Экспорт данных
+                </button>
+
+
+                <label class="settings-secondary import-button">
+
+                    Импорт данных
+
+                    <input
+                        type="file"
+                        id="importInput"
+                        accept=".json,application/json"
+                        hidden
+                    >
+
+                </label>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- УДАЛЕНИЕ -->
+
+        <section class="settings-card settings-card-wide">
+
+            <div class="settings-card-head">
+
+                <div>
+
+                    <span class="settings-kicker">
+                        УПРАВЛЕНИЕ
+                    </span>
+
+                    <h3>
+                        Удаление данных
+                    </h3>
+
+                </div>
+
+                <span class="settings-card-icon danger-icon">
+                    !
+                </span>
+
+            </div>
+
+
+            <p class="management-text">
+
+                Здесь можно удалить отдельные категории данных.
+                Перед удалением рекомендуется сделать экспорт.
+
+            </p>
+
+
+            <div class="management-list">
+
+
+                <div class="management-row">
+
+                    <div>
+                        <strong>Задачи</strong>
+                        <span id="taskManageText">
+                            0 задач
+                        </span>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="settings-danger-small"
+                        data-clear="tasks"
+                    >
+                        Удалить
+                    </button>
+
+                </div>
+
+
+                <div class="management-row">
+
+                    <div>
+                        <strong>История учебы</strong>
+                        <span id="activityManageText">
+                            0 активностей
+                        </span>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="settings-danger-small"
+                        data-clear="activities"
+                    >
+                        Удалить
+                    </button>
+
+                </div>
+
+
+                <div class="management-row">
+
+                    <div>
+                        <strong>Пробники</strong>
+                        <span id="testManageText">
+                            0 пробников
+                        </span>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="settings-danger-small"
+                        data-clear="tests"
+                    >
+                        Удалить
+                    </button>
+
+                </div>
+
+
+                <div class="management-row">
+
+                    <div>
+                        <strong>База ошибок</strong>
+                        <span id="errorManageText">
+                            0 ошибок
+                        </span>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="settings-danger-small"
+                        data-clear="errors"
+                    >
+                        Удалить
+                    </button>
+
+                </div>
+
+
+                <div class="management-row">
+
+                    <div>
+                        <strong>Достижения</strong>
+                        <span id="achievementManageText">
+                            0 достижений
+                        </span>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="settings-danger-small"
+                        data-clear="achievements"
+                    >
+                        Удалить
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="reset-all">
+
+                <div>
+
+                    <strong>
+                        Полный сброс учебных данных
+                    </strong>
+
+                    <span>
+                        Удалит задачи, историю, пробники,
+                        ошибки и достижения.
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="settings-danger"
+                    id="resetButton"
+                >
+                    Полностью очистить
+                </button>
+
+            </div>
+
+        </section>
+
+
+    </div>
+
+
+    <footer class="settings-footer">
+
+        <span>
+            AITU Journey · Настройки
+        </span>
+
+        <span>
+            Локальное хранение данных
+        </span>
+
+    </footer>
+
+</main>
+
+
+<script src="data.js"></script>
+<script src="settings.js"></script>
+
+</body>
+</html>

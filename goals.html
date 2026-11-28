@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AITU Journey — Цели</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="goals.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">A</div>
+
+            <div>
+                <div class="logo-title">AITU</div>
+                <div class="logo-subtitle">JOURNEY</div>
+            </div>
+        </div>
+
+
+        <nav class="navigation">
+
+            <a href="index.html" class="nav-item">
+                <span class="nav-icon">⌂</span>
+                <span>Главная</span>
+            </a>
+
+            <a href="preparation.html" class="nav-item">
+                <span class="nav-icon">◫</span>
+                <span>Подготовка</span>
+            </a>
+
+            <a href="subjects.html" class="nav-item">
+                <span class="nav-icon">✓</span>
+                <span>Предметы</span>
+            </a>
+
+            <a href="notes.html" class="nav-item">
+            <span class="nav-icon">▤</span>
+            <span>Конспекты</span>
+        </a>
+
+            <a href="tests.html" class="nav-item">
+                <span class="nav-icon">▣</span>
+                <span>Практика</span>
+            </a>
+
+            <a href="aet.html" class="nav-item">
+                <span class="nav-icon">↗</span>
+                <span>AET</span>
+            </a>
+
+            <a href="schedule.html" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span>Расписание</span>
+            </a>
+
+            <a href="analytics.html" class="nav-item">
+                <span class="nav-icon">↗</span>
+                <span>Аналитика</span>
+            </a>
+
+            <a href="goals.html" class="nav-item active">
+                <span class="nav-icon">◎</span>
+                <span>Цели</span>
+            </a>
+
+            <a href="achievements.html" class="nav-item">
+                <span class="nav-icon">★</span>
+                <span>Достижения</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="settings.html#" class="nav-item">
+                <span class="nav-icon">⚙</span>
+                <span>Настройки</span>
+            </a>
+
+            <div class="sidebar-version">
+                AITU Journey v1.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <div class="page-label">
+                    ЛИЧНАЯ СИСТЕМА ПОДГОТОВКИ
+                </div>
+
+                <h1>Мои цели</h1>
+            </div>
+
+
+            <div class="topbar-right">
+
+                <div class="date-box">
+                    <span class="date-icon">◷</span>
+                    <span id="currentDate">5 сентября 2026</span>
+                </div>
+
+
+                <div class="profile">
+
+                    <div class="avatar">Н</div>
+
+                    <div class="profile-info">
+                        <strong>Никита</strong>
+                        <span>Уровень 1</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             MAIN GOAL
+        ========================== -->
+
+        <section class="hero goals-hero">
+
+            <div class="hero-content">
+
+                <div class="hero-label">
+                    🎓 ГЛАВНАЯ ЦЕЛЬ
+                </div>
+
+                <h2>
+                    Поступить в AITU<br>
+                    на Cybersecurity
+                </h2>
+
+                <p>
+                    Два года системной подготовки.<br>
+                    ЕНТ 105+ · AET · Грант
+                </p>
+
+            </div>
+
+
+            <div class="hero-progress">
+
+                <div class="hero-progress-header">
+
+                    <span>
+                        Общий прогресс к поступлению
+                    </span>
+
+                    <strong id="overallGoalPercent">
+                        0%
+                    </strong>
+
+                </div>
+
+
+                <div class="progress-large">
+
+                    <div
+                        class="progress-large-fill"
+                        id="overallGoalBar">
+                    </div>
+
+                </div>
+
+
+                <div class="hero-bottom">
+
+                    <span>
+                        🎯 Цель:
+                        <strong>105+ ЕНТ</strong>
+                    </span>
+
+                    <span>
+                        📅
+                        <strong id="daysLeft">
+                            —
+                        </strong>
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             GOAL STATS
+        ========================== -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    🎯
+                </div>
+
+                <div class="stat-content">
+
+                    <span>Цель ЕНТ</span>
+
+                    <strong>
+                        105+
+                    </strong>
+
+                    <small>
+                        минимальный порог: 93
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    🧪
+                </div>
+
+                <div class="stat-content">
+
+                    <span>Текущий ЕНТ</span>
+
+                    <strong id="currentEnt">
+                        0
+                    </strong>
+
+                    <small id="entGoalText">
+                        до цели: 105
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    ⏱
+                </div>
+
+                <div class="stat-content">
+
+                    <span>Учёба за неделю</span>
+
+                    <strong id="weekMinutes">
+                        0 мин
+                    </strong>
+
+                    <small>
+                        цель: 420 мин
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    ✓
+                </div>
+
+                <div class="stat-content">
+
+                    <span>Активных целей</span>
+
+                    <strong>
+                        6
+                    </strong>
+
+                    <small>
+                        до поступления
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             GOALS
+        ========================== -->
+
+        <section class="panel goals-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <span class="panel-label">
+                        МОИ ЦЕЛИ
+                    </span>
+
+                    <h3>
+                        Основные направления
+                    </h3>
+                </div>
+
+            </div>
+
+
+            <div class="goals-list" id="goalsList">
+
+
+                <!-- ENT -->
+
+                <div class="goal-item">
+
+                    <div class="goal-icon blue">
+                        🎯
+                    </div>
+
+                    <div class="goal-main">
+
+                        <div class="goal-top">
+
+                            <div>
+                                <strong>
+                                    ЕНТ 105+
+                                </strong>
+
+                                <span>
+                                    Главная экзаменационная цель
+                                </span>
+                            </div>
+
+                            <strong
+                                class="goal-percent"
+                                id="goalEntPercent">
+                                0%
+                            </strong>
+
+                        </div>
+
+
+                        <div class="progress-line">
+
+                            <div
+                                class="progress-fill goal-ent-fill"
+                                id="goalEntBar">
+                            </div>
+
+                        </div>
+
+
+                        <div class="goal-bottom">
+
+                            <span id="goalEntCurrent">
+                                0 / 105 баллов
+                            </span>
+
+                            <span>
+                                Дедлайн: 2028
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AET -->
+
+                <div class="goal-item">
+
+                    <div class="goal-icon purple">
+                        A
+                    </div>
+
+                    <div class="goal-main">
+
+                        <div class="goal-top">
+
+                            <div>
+                                <strong>
+                                    AET
+                                </strong>
+
+                                <span>
+                                    Подготовка к вступительному тесту
+                                </span>
+                            </div>
+
+                            <strong
+                                class="goal-percent"
+                                id="goalAetPercent">
+                                0%
+                            </strong>
+
+                        </div>
+
+
+                        <div class="progress-line">
+
+                            <div
+                                class="progress-fill goal-aet-fill"
+                                id="goalAetBar">
+                            </div>
+
+                        </div>
+
+
+                        <div class="goal-bottom">
+
+                            <span>
+                                Английский + логика
+                            </span>
+
+                            <span>
+                                Постепенное повышение
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ENGLISH -->
+
+                <div class="goal-item">
+
+                    <div class="goal-icon blue">
+                        🇬🇧
+                    </div>
+
+                    <div class="goal-main">
+
+                        <div class="goal-top">
+
+                            <div>
+                                <strong>
+                                    English
+                                </strong>
+
+                                <span>
+                                    Vocabulary · Grammar · Reading · Listening
+                                </span>
+                            </div>
+
+                            <strong
+                                class="goal-percent"
+                                id="goalEnglishPercent">
+                                0%
+                            </strong>
+
+                        </div>
+
+
+                        <div class="progress-line">
+
+                            <div
+                                class="progress-fill goal-english-fill"
+                                id="goalEnglishBar">
+                            </div>
+
+                        </div>
+
+
+                        <div class="goal-bottom">
+
+                            <span>
+                                Подготовка к AET
+                            </span>
+
+                            <span>
+                                Главная зона роста
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HISTORY -->
+
+                <div class="goal-item">
+
+                    <div class="goal-icon red">
+                        🇰🇿
+                    </div>
+
+                    <div class="goal-main">
+
+                        <div class="goal-top">
+
+                            <div>
+                                <strong>
+                                    История Казахстана
+                                </strong>
+
+                                <span>
+                                    Теория · Периоды · Тесты · Ошибки
+                                </span>
+                            </div>
+
+                            <strong
+                                class="goal-percent"
+                                id="goalHistoryPercent">
+                                0%
+                            </strong>
+
+                        </div>
+
+
+                        <div class="progress-line">
+
+                            <div
+                                class="progress-fill goal-history-fill"
+                                id="goalHistoryBar">
+                            </div>
+
+                        </div>
+
+
+                        <div class="goal-bottom">
+
+                            <span>
+                                Подготовка к ЕНТ
+                            </span>
+
+                            <span>
+                                Знания по периодам
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ALGEBRA -->
+
+                <div class="goal-item">
+
+                    <div class="goal-icon orange">
+                        ∑
+                    </div>
+
+                    <div class="goal-main">
+
+                        <div class="goal-top">
+
+                            <div>
+                                <strong>
+                                    Алгебра
+                                </strong>
+
+                                <span>
+                                    ЕНТ + углублённая математика
+                                </span>
+                            </div>
+
+                            <strong
+                                class="goal-percent"
+                                id="goalAlgebraPercent">
+                                0%
+                            </strong>
+
+                        </div>
+
+
+                        <div class="progress-line">
+
+                            <div
+                                class="progress-fill goal-algebra-fill"
+                                id="goalAlgebraBar">
+                            </div>
+
+                        </div>
+
+
+                        <div class="goal-bottom">
+
+                            <span>
+                                Формулы · Задачи · Темы
+                            </span>
+
+                            <span>
+                                Профильный предмет
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMATICS -->
+
+                <div class="goal-item">
+
+                    <div class="goal-icon green">
+                        ⌘
+                    </div>
+
+                    <div class="goal-main">
+
+                        <div class="goal-top">
+
+                            <div>
+                                <strong>
+                                    Информатика
+                                </strong>
+
+                                <span>
+                                    ЕНТ + программирование + Cybersecurity
+                                </span>
+                            </div>
+
+                            <strong
+                                class="goal-percent"
+                                id="goalInformaticsPercent">
+                                0%
+                            </strong>
+
+                        </div>
+
+
+                        <div class="progress-line">
+
+                            <div
+                                class="progress-fill goal-informatics-fill"
+                                id="goalInformaticsBar">
+                            </div>
+
+                        </div>
+
+
+                        <div class="goal-bottom">
+
+                            <span>
+                                Алгоритмы · Код · Системы
+                            </span>
+
+                            <span>
+                                Профильный предмет
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             PRIORITIES
+        ========================== -->
+
+        <section class="content-grid goals-content-grid">
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <span class="panel-label">
+                            ФОКУС
+                        </span>
+
+                        <h3>
+                            На что обратить внимание
+                        </h3>
+                    </div>
+
+                    <span class="warning">
+                        ⚠
+                    </span>
+
+                </div>
+
+
+                <div id="priorityList" class="priority-list">
+                    <!-- JS -->
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <span class="panel-label">
+                            ПУТЬ
+                        </span>
+
+                        <h3>
+                            Этап подготовки
+                        </h3>
+                    </div>
+
+                </div>
+
+
+                <div class="timeline">
+
+                    <div class="timeline-item completed">
+
+                        <div class="timeline-dot">
+                            ✓
+                        </div>
+
+                        <div>
+                            <strong>
+                                9 класс
+                            </strong>
+
+                            <span>
+                                Создание системы подготовки
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item active">
+
+                        <div class="timeline-dot">
+                            2
+                        </div>
+
+                        <div>
+                            <strong>
+                                10 класс
+                            </strong>
+
+                            <span>
+                                Формирование базы знаний
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot">
+                            3
+                        </div>
+
+                        <div>
+                            <strong>
+                                11 класс
+                            </strong>
+
+                            <span>
+                                Интенсивная подготовка и пробники
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <div class="timeline-dot">
+                            4
+                        </div>
+
+                        <div>
+                            <strong>
+                                AITU
+                            </strong>
+
+                            <span>
+                                Поступление на Cybersecurity
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             MOTIVATION
+        ========================== -->
+
+        <section class="quote-panel">
+
+            <div class="quote-icon">
+                "
+            </div>
+
+            <div>
+
+                <strong>
+                    Большая цель состоит из маленьких выполненных задач.
+                </strong>
+
+                <span>
+                    Сегодняшняя подготовка — это твой результат на ЕНТ через два года.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+            AITU Journey · Твой путь к AITU начинается сегодня.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="goals.js"></script>
+
+</body>
+</html>
